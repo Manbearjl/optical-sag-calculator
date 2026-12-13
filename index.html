@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Optical sag calculator</title><meta name="description" content="Field conductor sag calculations using engineering-issued sag tables. Development and validation build."><style>:root{color-scheme:light;--navy:#122a3a;--navy2:#193e50;--teal:#0f6668;--teal2:#107b79;--ink:#182e3a;--muted:#5c707b;--line:#d6e0e3;--bg:#eef3f4;--paper:#fff;--amber:#995a12;--yellow:#f9efda;--red:#a12626;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:16px}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink)}[hidden]{display:none!important}button,input,select{font:inherit}button{cursor:pointer;transition:background .15s,color .15s,border-color .15s}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #50a5a5;outline-offset:2px}button:disabled{opacity:.45;cursor:not-allowed}.top{background:var(--navy);color:white;padding:18px max(24px,calc((100vw - 1370px)/2));display:flex;justify-content:space-between;align-items:center;gap:18px}.brand{display:flex;gap:13px;align-items:center}.mark{height:46px;width:46px;color:#b7e6d9;border:1px solid #5b8c92;border-radius:10px;padding:5px}.mark svg{width:100%;height:100%}.brand-title{font-weight:850;letter-spacing:1.7px;font-size:18px}.brand-title span{font-weight:450}.brand-sub{font-size:13px;color:#bbd1d8;margin-top:3px}.build{font-size:12px;font-weight:750;letter-spacing:1px;background:#314b56;border:1px solid #6a8185;color:#f5da98;border-radius:5px;padding:8px 11px;white-space:nowrap}main{max-width:1420px;margin:auto;padding:29px 25px 20px}.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin-bottom:20px}.eyebrow{font-size:12px;letter-spacing:1.6px;font-weight:800;color:var(--teal);margin:0 0 7px}.intro h1{font-size:clamp(28px,3vw,40px);letter-spacing:-1.4px;margin:0 0 7px;line-height:1.15}.intro p:last-child{color:var(--muted);margin:0}.top-actions,.result-actions,.calc-bar{display:flex;gap:9px;flex-wrap:wrap}.secondary,.primary{padding:11px 15px;min-height:44px;border-radius:7px;font-size:14px;font-weight:700;line-height:1.2}.secondary{border:1px solid #b9c9ce;background:white;color:var(--ink)}.secondary:hover:not(:disabled){background:#e7f3f2;border-color:#76a9a8}.primary{background:var(--teal);border:1px solid var(--teal);color:white;flex:1;font-size:16px}.primary:hover{background:#084d50}.alert{line-height:1.5;padding:13px 17px;border:1px solid #e4c58b;border-left:4px solid #b87a29;background:var(--yellow);color:#674418;border-radius:6px;font-size:14px}.controls{margin:20px 0;display:flex;align-items:end;flex-wrap:wrap;gap:18px;background:#dfe9eb;border:1px solid #cfdcdf;border-radius:10px;padding:15px}.controls>div>label{display:block;margin-bottom:7px}.segments{display:flex;gap:3px;padding:3px;background:#cfdcde;border-radius:7px}.segments button{background:transparent;border:1px solid transparent;color:#415962;padding:9px 13px;font-size:14px;font-weight:750;border-radius:5px;min-height:42px}.segments button.active{background:var(--navy2);color:white;border-color:var(--navy2);box-shadow:0 1px 3px #192d3b33}.fixed{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto;align-self:center}.fixed span{font-size:12px;font-weight:750;letter-spacing:.6px;color:#43656c;border:1px solid #aec3c7;padding:7px 8px;background:#edf4f4;border-radius:4px}.workspace{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:20px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:22px;box-shadow:0 2px 8px #25445208;margin-bottom:16px}.panel-title{display:flex;align-items:flex-start;gap:12px;margin-bottom:20px}.panel-title>div{flex:1}.section-no{background:#e5f2ef;color:#0f6668;font-size:15px;font-weight:850;padding:7px 8px;border-radius:5px;line-height:1}.panel h2{font-size:20px;letter-spacing:-.3px;line-height:1.2;margin:0}.panel-title p{color:var(--muted);font-size:14px;margin:5px 0 0;line-height:1.35}.source-tag{border:1px solid #d3c591;background:#faf3d9;border-radius:4px;font-size:11px;letter-spacing:.5px;font-weight:750;color:#745a21;padding:5px 7px;white-space:nowrap}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.span2{grid-column:span 2}.field label,label{font-size:14px;font-weight:720;color:#38515d;line-height:1.3}.field label{display:block;margin-bottom:7px}.field input,input,select{width:100%;border:1px solid #b9c9d0;border-radius:6px;padding:11px 12px;min-height:44px;color:var(--ink);background:#fcfdfd}.field input:hover,input:hover,select:hover{border-color:#789ba3}input::placeholder{color:#8a9aa3}input[type=number]{font-variant-numeric:tabular-nums;appearance:textfield}input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}select{appearance:none;padding-right:34px;background:#fcfdfd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='10'%3E%3Cpath d='m2 2 5 5 5-5' fill='none' stroke='%23546d76' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 12px center}.unit{position:relative}.unit input{padding-right:49px}.unit span{position:absolute;right:11px;top:50%;transform:translateY(-50%);font-size:14px;font-weight:650;color:var(--muted);pointer-events:none}.schedule{display:grid;gap:8px}.schedule-row,.schedule-head{display:grid;grid-template-columns:90px 1fr 1fr;gap:10px;align-items:center}.schedule-head{font-size:13px;color:var(--muted);font-weight:700}.actual-temp{margin-top:16px}.miniresult{display:flex;align-items:center;justify-content:space-between;background:#e8f4ef;color:#145e55;padding:12px 14px;margin-top:14px;border-radius:6px;font-size:14px;gap:10px}.miniresult strong{font-size:21px;font-variant-numeric:tabular-nums}.helper{color:var(--muted);font-size:13px;line-height:1.45;margin:10px 0 0}.angle-grid{display:grid;gap:14px;margin-top:17px}.angle label{display:block;margin-bottom:7px}.dms{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.dms .unit input{padding-right:27px}.dms .unit span{right:9px}.observed-head{margin:20px 0 12px;border-top:1px solid var(--line);padding-top:18px}.calc-bar{position:sticky;bottom:8px;padding:10px;background:#e7efef;border:1px solid #c1d3d3;border-radius:9px;box-shadow:0 3px 12px #183e4b20;z-index:4}.result-panel{padding:0;overflow:hidden}.result-head{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:20px 22px 15px}.state{font-size:11px;color:#526a74;font-weight:800;letter-spacing:.5px;background:#e6edef;border-radius:4px;padding:7px;white-space:nowrap}.state.ready{background:#d8efea;color:#185d55}.hero-stat{padding:24px 22px;background:var(--navy2);color:white;border-top:1px solid #365962;display:flex;gap:5px;flex-direction:column}.hero-stat span{color:#c5dbde;font-size:15px;font-weight:600}.hero-stat strong{font-size:clamp(36px,5vw,54px);letter-spacing:-1.6px;font-variant-numeric:tabular-nums;line-height:1.12}.hero-stat div{font-size:17px;color:#c9dfde;font-variant-numeric:tabular-nums}.target{margin:18px 22px 0;background:#e9f4f1;border:1px solid #bedbd4;border-radius:8px;padding:14px 16px;color:#145852;display:grid;gap:5px}.target span,.check-box span{font-weight:700;font-size:14px}.target strong{font-size:clamp(24px,3vw,32px);letter-spacing:-.65px;font-variant-numeric:tabular-nums}.target small,.check-box small{color:#52756f;font-size:13px}.secondary-target{background:#f0f5f6;color:#294b59;border-color:#cadade}.check-box{margin:13px 22px 0;display:grid;grid-template-columns:1fr 1fr;gap:9px}.check-box>div{background:#f3f6f7;border:1px solid var(--line);border-radius:7px;display:grid;gap:7px;padding:13px}.check-box strong{font-size:25px;font-variant-numeric:tabular-nums}.warnings{background:#fff5e3;border:1px solid #e7cd92;color:#795012;font-size:14px;margin:14px 22px 0;padding:12px;border-radius:6px;line-height:1.4}.diagram{margin:20px 22px 0;border:1px solid var(--line);border-radius:8px;padding:12px;background:#f8fbfb}.diagram-label{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px}.diagram-label span{font-size:11px;letter-spacing:1px;font-weight:750;color:#719099}.diagram svg{width:100%;height:auto;display:block;margin-top:10px;overflow:visible}.diagram .helper{margin:4px 0 0}.details{margin:16px 22px 0}.detail-row{display:flex;justify-content:space-between;gap:14px;border-bottom:1px solid #e4ebed;padding:10px 0;font-size:14px;align-items:center}.detail-row span{color:var(--muted)}.detail-row strong{text-align:right;font-variant-numeric:tabular-nums}.result-actions{margin:20px 22px 22px}.result-actions button{flex:1}.error{padding:13px;background:#fce9e8;border:1px solid #deaaa5;border-radius:7px;color:#8e2424;font-size:14px;margin-bottom:13px}.saved .panel-title{margin-bottom:12px}.record-count{border-radius:50%;background:#e5efef;color:#335d68;width:29px;height:29px;display:grid;place-items:center;font-size:14px;font-weight:800}.record{border-top:1px solid var(--line);padding:12px 0;display:flex;gap:8px;align-items:center}.record div{flex:1;overflow-wrap:anywhere}.record strong{font-size:14px}.record small{display:block;color:var(--muted);font-size:13px;margin-top:3px}.record button{padding:7px 9px;min-height:35px;font-size:12px}.saved>button{width:100%;margin-top:13px}.model summary{cursor:pointer;font-weight:750}.model p{color:var(--muted);font-size:14px;line-height:1.5}.empty{color:var(--muted);font-size:14px}.footer,footer{color:var(--muted);font-size:12px;letter-spacing:.4px;padding:16px 0 3px;display:flex;justify-content:space-between;gap:10px;border-top:1px solid #cddbdd}#printHeading{display:none}@media(max-width:1050px){.intro{align-items:start;flex-direction:column}.fixed{margin-left:0}.panel{padding:18px}.result-panel{padding:0}}@media(max-width:840px){main{padding:20px 14px}.top{padding:14px}.workspace{display:flex;flex-direction:column;gap:14px}.workspace>#form,.workspace>aside{width:100%}.calc-bar{position:static}.result-panel{margin-top:0}.controls{gap:13px}.fixed{width:100%}.brand-title{font-size:15px}.build{font-size:10px}.brand-sub{font-size:12px}}@media(max-width:480px){.top{gap:6px}.mark{width:38px;height:38px}.brand{gap:7px}.brand-title{font-size:12px;letter-spacing:.5px}.brand-sub{font-size:11px}.build{padding:6px;font-size:9px;letter-spacing:0}.controls>div:not(.fixed){width:100%}.segments button{flex:1;padding:8px 5px}.panel{padding:15px}.result-panel{padding:0}.panel-title{gap:8px}.panel h2{font-size:18px}.source-tag{font-size:9px;padding:4px}.formgrid{gap:11px}.schedule-row,.schedule-head{grid-template-columns:54px 1fr 1fr;gap:7px}.schedule-head{font-size:11px}.dms .unit input{padding-left:8px}.top-actions{width:100%}.top-actions button{flex:1;padding:8px 5px;font-size:12px}.check-box{grid-template-columns:1fr}.result-head,.hero-stat{padding-left:16px;padding-right:16px}.target,.diagram,.details,.result-actions,.warnings,.check-box{margin-left:16px;margin-right:16px}footer{flex-direction:column}}@media print{body{background:white}.top{background:white;color:#111;padding:0}.brand-sub{color:#333}.mark{color:#222}.build{color:#222}.top-actions,.controls,.calc-bar,.result-actions,.saved,.model,footer{display:none!important}main{padding:10px 0}.workspace{display:block}.workspace>#form,.workspace>aside{width:100%}.panel{box-shadow:none;break-inside:avoid;margin:8px 0;padding:12px}.result-panel{padding:0}.hero-stat{color:#111;background:#eef6f4}.hero-stat span,.hero-stat div{color:#333}.intro h1{font-size:24px}.intro p{font-size:12px}.panel-title{margin-bottom:9px}input,select{min-height:30px;padding:5px;border:0;background:white}.formgrid{gap:6px}.dms{gap:5px}.field label{font-size:12px}.alert{font-size:12px}.diagram svg{max-height:170px}.source-tag{color:#222}.schedule-row input{border:1px solid #aaa}}
+
+.geometry-diagnostic{margin:14px 0;padding:14px;border:1px solid #d8a090;border-left:4px solid #a12626;background:#fff2ed;color:#6e2925;border-radius:7px;line-height:1.45}.geometry-diagnostic>strong{display:block;font-size:16px;margin-bottom:7px}.geometry-diagnostic p{font-size:14px;margin:10px 0}.geometry-diagnostic .detail-row{border-color:#e7c7bf;color:#6e2925}.geometry-diagnostic .detail-row strong{color:#55211b}
+</style></head>
+<body>
+<header class="top"><div class="brand"><div class="mark"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M8 6v30M34 6v30M3 12h10m16 0h10M8 13q13 23 26 0" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></div><div><div class="brand-title">FIELD SAG <span>CALCULATOR</span></div></div></div><span class="build">VALIDATION BUILD / v0.9</span></header>
+<main>
+<div class="intro"><div><h1>Optical sag calculator</h1></div><div class="top-actions"><button type="button" id="offline" class="secondary">Save offline copy</button><button type="button" id="reset" class="secondary">Clear inputs</button></div></div>
+<div id="runtimeNotice" class="alert" role="status"><strong>Calculator has not started.</strong> If this notice stays visible, JavaScript is blocked or startup failed. Open the saved HTML in a full browser, not the Files or chat preview. On a computer, use Chrome, Edge or Safari.</div><div class="alert"><strong>Development &amp; validation only.</strong> Not approved for construction or conductor adjustment. Verify sag convention, survey measurements, model and results against approved project engineering and independently checked examples before operational use. No engineering sag schedules are generated.</div>
+<div class="controls"><div><label>Calculation method</label><div class="segments" id="method"><button type="button" data-method="tangent" class="active" aria-pressed="true">Tangent · 2 Span</button><button type="button" data-method="offset" aria-pressed="false">Offset · 2 Span</button></div></div><div><label>Operating mode</label><div class="segments" id="mode"><button type="button" data-mode="sag" class="active" aria-pressed="true">Sag Cable</button><button type="button" data-mode="check" aria-pressed="false">Check Cable Sag</button></div></div></div>
+<div class="workspace">
+<div id="form" role="form" aria-label="Sag calculator inputs">
+<section class="panel" id="project"><div class="panel-title"><span class="section-no">01</span><div><h2>Project and Sag span</h2></div></div>
+<div class="formgrid"><div class="field span2"><label for="projectName">Project / line</label><input id="projectName" placeholder="Project name"></div><div class="field"><label for="near">Near structure</label><input id="near" placeholder="ID"></div><div class="field"><label for="far">Far structure</label><input id="far" placeholder="ID"></div><div class="field"><label for="conductor">Conductor / phase</label><input id="conductor" placeholder="Type, phase or position"></div><div class="field"><label for="construction">Conductor construction</label><select id="construction"><option>Single conductor</option><option>Twisted pair (T2 / TP)</option><option>Bundled conductor</option><option>Other / not specified</option></select></div><div class="field span2"><label for="span">Sag span - horizontal pole centerline distance</label><div class="unit"><input id="span" type="number" step="any" min="0" placeholder="0.00"><span>ft</span></div></div></div></section>
+<section class="panel"><div class="panel-title"><span class="section-no">02</span><div><h2>Issued Sag Values</h2><p>Vertical sag in feet.</p></div></div>
+<div class="schedule"><div class="schedule-head"><span></span><span>Temperature (°F)</span><span>Midspan sag (ft)</span></div><div class="schedule-row"><label for="t0">Lower</label><input id="t0" aria-label="Lower temperature" type="number" step="any" placeholder="°F"><input id="s0" aria-label="Lower temperature sag" type="number" step="any" placeholder="ft"></div><div class="schedule-row"><label for="t1">Upper</label><input id="t1" aria-label="Upper temperature" type="number" step="any" placeholder="°F"><input id="s1" aria-label="Upper temperature sag" type="number" step="any" placeholder="ft"></div></div>
+<div class="field actual-temp"><label for="temp">Actual conductor temperature</label><div class="unit"><input id="temp" type="number" step="any" placeholder="Measured temperature"><span>°F</span></div></div>
+<div class="miniresult"><span>Target sag</span><strong id="interpolated">—</strong></div></section>
+<section class="panel"><div class="panel-title"><span class="section-no">03</span><div><h2>Transit measurements</h2></div></div>
+<div id="tangentInputs"><div class="field"><label for="distance">Transit to near attachment · horizontal distance</label><div class="unit"><input id="distance" type="number" step="any" min="0" placeholder="0.00"><span>ft</span></div></div></div>
+<div id="offsetInputs" hidden><div class="formgrid"><div class="field"><label for="adjacent">Adjacent span length</label><div class="unit"><input id="adjacent" type="number" step="any" min="0" placeholder="0.00"><span>ft</span></div></div><div class="field"><label for="direction">Horizontal sight direction</label><select id="direction"><option value="Clockwise">Left to right</option><option value="Counterclockwise">Right to left</option></select></div><div class="field span2"><label for="stationSide">Transit position relative to sag span</label><select id="stationSide"><option value="">Not specified</option><option value="adjacent">Adjacent-span side</option><option value="sag">Sag-span side</option></select></div></div><p class="helper">Zero on the adjacent pole center at the middle phase. H1, H2 and H3 share this zero.</p><div class="angle-grid" id="horizontalAngles"><div class="angle"><label for="h1d">H1 · Near pole center (adjacent zero)</label><div class="dms"><div class="unit"><input id="h1d" type="number" step="1" min="0" aria-label="H1 · Near pole center (adjacent zero) Degrees" placeholder="Degrees"><span>°</span></div><div class="unit"><input id="h1m" type="number" step="1" min="0" aria-label="H1 · Near pole center (adjacent zero) Minutes" placeholder="Minutes"><span>′</span></div><div class="unit"><input id="h1s" type="number" step="any" min="0" aria-label="H1 · Near pole center (adjacent zero) Seconds" placeholder="Seconds"><span>″</span></div></div></div><div class="angle"><label for="h2d">H2 · Far pole center (adjacent zero)</label><div class="dms"><div class="unit"><input id="h2d" type="number" step="1" min="0" aria-label="H2 · Far pole center (adjacent zero) Degrees" placeholder="Degrees"><span>°</span></div><div class="unit"><input id="h2m" type="number" step="1" min="0" aria-label="H2 · Far pole center (adjacent zero) Minutes" placeholder="Minutes"><span>′</span></div><div class="unit"><input id="h2s" type="number" step="any" min="0" aria-label="H2 · Far pole center (adjacent zero) Seconds" placeholder="Seconds"><span>″</span></div></div></div></div></div>
+<div class="angle-grid" id="verticalAngles"><div class="angle"><label for="v1d">V1 · Near vertical angle (zenith)</label><div class="dms"><div class="unit"><input id="v1d" type="number" step="1" min="0" aria-label="V1 · Near vertical angle (zenith) Degrees" placeholder="Degrees"><span>°</span></div><div class="unit"><input id="v1m" type="number" step="1" min="0" aria-label="V1 · Near vertical angle (zenith) Minutes" placeholder="Minutes"><span>′</span></div><div class="unit"><input id="v1s" type="number" step="any" min="0" aria-label="V1 · Near vertical angle (zenith) Seconds" placeholder="Seconds"><span>″</span></div></div></div><div class="angle"><label for="v2d">V2 · Far vertical angle (zenith)</label><div class="dms"><div class="unit"><input id="v2d" type="number" step="1" min="0" aria-label="V2 · Far vertical angle (zenith) Degrees" placeholder="Degrees"><span>°</span></div><div class="unit"><input id="v2m" type="number" step="1" min="0" aria-label="V2 · Far vertical angle (zenith) Minutes" placeholder="Minutes"><span>′</span></div><div class="unit"><input id="v2s" type="number" step="any" min="0" aria-label="V2 · Far vertical angle (zenith) Seconds" placeholder="Seconds"><span>″</span></div></div></div></div>
+<div id="offsetSagPoint" hidden><div class="angle-grid" id="sagPointAngle"><div class="angle"><label for="h3d">H3 · Selected sag point (adjacent zero)</label><div class="dms"><div class="unit"><input id="h3d" type="number" step="1" min="0" aria-label="H3 · Selected sag point (adjacent zero) Degrees" placeholder="Degrees"><span>°</span></div><div class="unit"><input id="h3m" type="number" step="1" min="0" aria-label="H3 · Selected sag point (adjacent zero) Minutes" placeholder="Minutes"><span>′</span></div><div class="unit"><input id="h3s" type="number" step="any" min="0" aria-label="H3 · Selected sag point (adjacent zero) Seconds" placeholder="Seconds"><span>″</span></div></div></div></div></div>
+<p class="helper">Zenith: 0° up, 90° horizontal. All distances are horizontal.</p>
+<div id="observed" hidden><div class="observed-head"><strong>Observed conductor sighting</strong><p class="helper" id="obsHelp"></p></div><div id="obsAngle"><div class="angle"><label for="obd">Measured conductor zenith</label><div class="dms"><div class="unit"><input id="obd" type="number" step="1" min="0" aria-label="Measured conductor zenith Degrees" placeholder="Degrees"><span>°</span></div><div class="unit"><input id="obm" type="number" step="1" min="0" aria-label="Measured conductor zenith Minutes" placeholder="Minutes"><span>′</span></div><div class="unit"><input id="obs" type="number" step="any" min="0" aria-label="Measured conductor zenith Seconds" placeholder="Seconds"><span>″</span></div></div></div></div></div></section>
+<div id="error" class="error" role="alert" hidden></div>
+<div class="calc-bar"><button type="button" class="primary" id="calculate" disabled>Calculate target sag</button><button type="button" class="secondary" id="save" disabled>Save record</button></div>
+</div>
+<aside class="results">
+<div class="panel result-panel"><div class="result-head"><div><p class="eyebrow">CALCULATION OUTPUT</p><h2 id="resultTitle">Sag Cable</h2></div><span id="resultState" class="state">AWAITING INPUT</span></div>
+<div class="hero-stat"><span>Required midspan sag</span><strong id="sagOut">—</strong><div id="feetOut">Enter chart values</div></div>
+<div class="target"><span id="targetLabel">Target tangent zenith</span><strong id="zenOut">—</strong><small id="decimalAngle">Degrees · minutes · seconds</small></div>
+<div id="turnBox" class="target secondary-target" hidden><span>Selected horizontal reading · adjacent zero</span><strong id="turnOut">—</strong><small id="turnDir"></small></div>
+<div id="checkBox" class="check-box" hidden><div><span>Observed / calculated midspan sag</span><strong id="actualOut">—</strong></div><div><span>Midspan deviation (in)</span><strong id="deltaOut">—</strong><small id="deltaText"></small></div></div>
+<div id="warnings" class="warnings" hidden></div><div id="geometryDiagnostic" class="geometry-diagnostic" hidden role="status"></div>
+<div class="diagram"><div class="diagram-label"><strong id="diagramTitle">Side elevation</strong><span>SCHEMATIC</span></div><svg id="diagram" viewBox="0 0 400 220" role="img" aria-label="Conductor geometry and transit sighting"></svg><div id="diagramCaption" class="helper"></div></div>
+<div class="details" id="details"><p class="helper">Calculation details will appear here.</p></div>
+<div class="result-actions"><button type="button" id="print" class="secondary" disabled>Print / PDF</button><button type="button" id="csv" class="secondary" disabled>Export CSV</button></div></div>
+<section class="panel saved"><div class="panel-title"><div><h2>Saved span records</h2><p>Stored in this browser, not uploaded.</p></div><span class="record-count" id="recordCount">0</span></div><div id="records"></div><button type="button" id="exportAll" class="secondary" disabled>Export all records</button></section>
+<details class="panel model"><summary>Model &amp; validation notes</summary><p>Independent exact catenary with the specified vertical chord-to-midpoint sag. Tangent method solves the interior sight line; offset reconstructs the horizontal transit position and intersects the user-selected horizontal ray with the sag span. The transit-position check blocks results inconsistent with the entered setup. An alternate two-ray triangle root is shown only as a diagnostic; it can violate the adjacent observation and is not a field solution. The target zenith is calculated at that station, with a parabolic comparison.</p><p>Imperial units, initial sag and zero creep are fixed. Offset selected-point convention, linear interpolation and comparison with project-specific field outputs require independent validation. No conductor weight is needed because sag is given. Assumes still-air vertical sag, straight alignment, correctly identified attachment points and calibrated instrument. Does not account for refraction, wind, clamping offsets or construction tolerance.</p><p>Reference: IEEE Std 524-2003, §10.5.1 and §10.5.11.1 (catenary/parabolic geometry and transit observation; middle-third tangent guidance). This prototype is not an implementation certified to that standard.</p><p><strong>Controlled offset test:</strong> the two 1,000 ft spans have equal attachment elevations and a known transit position 250 ft toward the adjacent pole, 2,000 ft laterally off line. Rounded angle inputs reconstruct the selected midpoint (50.0%) and 87°57′44″ zenith. A separate reference calculator returned 52.9% and 87°55′30″, consistent with the alternate two-ray root. That result fails the full straight-line geometry for this setup; it does not establish accuracy or inaccuracy outside this controlled test.</p></details>
+</aside>
+</div>
+<footer>FIELD SAG CALCULATOR · v0.9 / Independent validation prototype <span>Engineer-provided inputs · Local browser records</span></footer>
+</main><script>
+/* Startup diagnostics must run before either application script. */
+(function(){
+  window.addEventListener('error',function(e){
+    var notice=document.getElementById('runtimeNotice');
+    if(notice && !notice.hidden){
+      notice.textContent='Calculator startup failed: '+(e.message||'JavaScript error')+'. Open the original HTML in a full browser or report this message.';
+    }
+  });
+})();
+</script><script>/* Independent educational geometry engine. No proprietary code or conductor database. */
+(function(root){
+'use strict';
+const rad=Math.PI/180,deg=180/Math.PI;
+function ensure(ok,message){if(!ok)throw Error(message);}
+function finite(x,name){ensure(Number.isFinite(x),name+' must be a finite number.');return x;}
+function pos(x,name){finite(x,name);ensure(x>0,name+' must be greater than zero.');return x;}
+function zen(z){ensure(Number.isFinite(z)&&z>0&&z<180,'Zenith angles must be between 0° and 180°.');return z;}
+const cot=z=>1/Math.tan(z*rad);
+const zenith=(range,y)=>Math.atan2(range,y)*deg;
+function dms(d,m,s){
+ ensure([d,m,s].every(Number.isFinite)&&Number.isInteger(d)&&Number.isInteger(m)&&d>=0&&d<=180&&m>=0&&m<60&&s>=0&&s<60,'Angle requires whole degrees, whole minutes (0–59), seconds (0–<60).');
+ const a=d+m/60+s/3600;return zen(a);
+}
+function circleDms(d,m,s){
+ ensure([d,m,s].every(Number.isFinite)&&Number.isInteger(d)&&Number.isInteger(m)&&d>=0&&d<360&&m>=0&&m<60&&s>=0&&s<60,'Horizontal circle reading requires whole degrees (0–359), whole minutes and seconds below 60.');
+ return d+m/60+s/3600;
+}
+function toDms(a){const t=Math.round(a*3600*10)/10;const d=Math.floor(t/3600),m=Math.floor((t-d*3600)/60),s=Math.round((t-d*3600-m*60)*10)/10;return {d,m,s,text:d+'° '+String(m).padStart(2,'0')+'′ '+s.toFixed(1).padStart(4,'0')+'″'};}
+function interpolate(t0,s0,t1,s1,t){
+ [t0,s0,t1,s1,t].forEach(v=>finite(v,'Sag chart value'));pos(s0,'Lower-temperature sag');pos(s1,'Upper-temperature sag');
+ ensure(t1>t0,'Upper temperature must be higher than lower temperature.');ensure(t>=t0&&t<=t1,'Actual temperature is outside the engineering bracket. No extrapolation.');
+ return s0+(s1-s0)*(t-t0)/(t1-t0);
+}
+function catenary(L,y0,y1,S){
+ pos(L,'Sag span');pos(S,'Midspan sag');finite(y0,'Near height');finite(y1,'Far height');
+ ensure(S<=L*.2,'Midspan sag exceeds the development model limit (20% of span).');
+ const dy=y1-y0;
+ function calc(v){
+   const a=L/(2*v),m=Math.asinh(dy/(2*a*Math.sinh(v)));
+   return {a,m,s:2*a*Math.cosh(m)*Math.sinh(v/2)**2};
+ }
+ let lo=1e-12,hi=4;ensure(calc(lo).s<=S&&calc(hi).s>=S,'Sag is outside the numerical model range.');
+ for(let i=0;i<100;i++){const mid=(lo+hi)/2;if(calc(mid).s<S)lo=mid;else hi=mid;}
+ const {a,m}=calc((lo+hi)/2);
+ const y=x=>y0+2*a*Math.sinh(x/(2*a))*Math.sinh(m+(x-L)/(2*a));
+ const slope=x=>Math.sinh(m+(x-L/2)/a);
+ return {a,m,y,slope,L,y0,y1,S};
+}
+function tangentGeometry(L,D,z0,z1){
+ pos(L,'Sag span');pos(D,'Transit-to-near distance');zen(z0);zen(z1);
+ return {L,D,y0:D*cot(z0),y1:(D+L)*cot(z1)};
+}
+function tangentFor(g,S,parabolic=false){
+ const {L,D,y0,y1}=g;
+ const c=parabolic?{y:x=>y0+(y1-y0)*x/L-4*S*x*(L-x)/L**2,slope:x=>(y1-y0)/L-4*S*(L-2*x)/L**2}:catenary(L,y0,y1,S);
+ const f=x=>(D+x)*c.slope(x)-c.y(x);
+ ensure(f(0)<0&&f(L)>0,'No interior tangent for this setup. Recheck distances/angles and select a suitable transit position.');
+ let lo=0,hi=L;for(let i=0;i<90;i++){const m=(lo+hi)/2;if(f(m)<0)lo=m;else hi=m;}
+ const x=(lo+hi)/2,y=c.y(x);return {x,y,range:D+x,z:zenith(D+x,y),fraction:x/L};
+}
+function checkTangent(g,z){
+ zen(z);const {L,D,y0,y1}=g, k=cot(z);
+ ensure(y0-k*D>0&&y1-k*(D+L)>0,'Observed tangent ray must lie below both attachments. Check the sighting.');
+ function gap(S){const c=catenary(L,y0,y1,S),x=Math.max(0,Math.min(L,L/2+c.a*(Math.asinh(k)-c.m)));return c.y(x)-k*(D+x);}
+ let lo=L*1e-10,hi=L*.2;ensure(gap(lo)>0&&gap(hi)<0,'Observed angle is outside the solvable sag range.');
+ for(let i=0;i<90;i++){const m=(lo+hi)/2;if(gap(m)>0)lo=m;else hi=m;}
+ const S=(lo+hi)/2,p=tangentFor(g,S);return {S,...p};
+}
+function offsetGeometry(L,A,h1,h2,z0,z1){
+ pos(L,'Sag span');pos(A,'Adjacent span');zen(h1);zen(h2);zen(z0);zen(z1);
+ ensure(h1+h2<180,'Horizontal angles must be consecutive non-reflex angles with a sum below 180°.');
+ const k=(L*cot(h2)-A*cot(h1))/(A+L);
+ const b=A*(cot(h1)+k)/(1+k*k),u=k*b;
+ ensure(Number.isFinite(b)&&b>1e-6&&Number.isFinite(u),'Horizontal measurements do not define a usable transit position.');
+ const r0=Math.hypot(u,b),r1=Math.hypot(u+L,b);
+ const beta=x=>Math.atan2(u+x,b)*deg;
+ ensure(Math.abs(beta(0)-beta(-A)-h1)<1e-6&&Math.abs(beta(L)-beta(0)-h2)<1e-6,'Inconsistent horizontal angle geometry.');
+ return {L,A,b,u,h1,h2,r0,r1,y0:r0*cot(z0),y1:r1*cot(z1),beta};
+}
+// All three horizontal circle readings measured from adjacent attachment = zero.
+function offsetFromReadings(L,A,near,far,sag,z0,z1){
+ for(const a of [near,far,sag])ensure(Number.isFinite(a)&&a>0&&a<360,'Horizontal circle readings must be greater than 0° and below 360°.');
+ ensure(far!==180,'Adjacent and far rays must have an angular spread below 180°.');
+ const reversed=far>180, normalize=a=>reversed?360-a:a;
+ const n=normalize(near),f=normalize(far),s=normalize(sag);
+ ensure(n>0&&n<s&&s<f&&f<180,'With adjacent zeroed, the near, chosen sag point and far readings must follow the same sweep; chosen point must lie between near and far.');
+ const g=offsetGeometry(L,A,n,f-n,z0,z1);
+ return {...g,rawNear:near,rawFar:far,rawSag:sag,normalizedSag:s,circleReversed:reversed};
+}
+// Diagnostic only: hold the fully constrained far range fixed and evaluate
+// the other SSA near-range root. It need not satisfy the adjacent sight.
+function alternateOffsetGeometry(g,z0,z1){
+ const {L,A,h1,h2,r0,r1}=g;
+ const near=2*r1*Math.cos(h2*rad)-r0;
+ if(!(near>0)||Math.abs(near-r0)<1e-7)return null;
+ const u=(r1*r1-near*near-L*L)/(2*L),b2=near*near-u*u;
+ if(!(b2>0))return null;
+ const b=Math.sqrt(b2),beta=x=>Math.atan2(u+x,b)*deg;
+ const predictedH1=beta(0)-beta(-A);
+ return {...g,r0:near,u,b,beta,y0:near*cot(z0),y1:r1*cot(z1),
+   predictedH1,adjacentAngleResidual:predictedH1-h1,
+   minimumAdjacentLength:h1<90?near*Math.sin(h1*rad):near,diagnosticOnly:true};
+}
+function stationSide(g){
+ const x=-g.u;
+ return Math.abs(x)<1e-7?'near':x<0?'adjacent':'sag';
+}
+function offsetPositionConflict(g,expected){
+ return ['adjacent','sag'].includes(expected)&&stationSide(g)!==expected;
+}
+function offsetStation(g,turn,reference='near'){
+ pos(turn,'Horizontal angle to sag point');
+ ensure(reference==='near'||reference==='adjacent','Select the reference sight for the sag-point angle.');
+ const fromNear=reference==='adjacent'?turn-g.h1:turn;
+ ensure(fromNear>0&&fromNear<g.h2,'Sag-point horizontal angle must aim strictly between the near and far attachments.');
+ const bearing=g.beta(0)+fromNear,x=g.b*Math.tan(bearing*rad)-g.u;
+ ensure(Number.isFinite(x)&&x>0&&x<g.L,'Sight ray does not intersect the interior of the sag span.');
+ return {x,range:Math.hypot(g.u+x,g.b),fraction:x/g.L,turn:fromNear,inputTurn:turn,reference,chord:g.y0+(g.y1-g.y0)*x/g.L};
+}
+function offsetFor(g,S,turn,reference='near',parabolic=false){
+ const p=offsetStation(g,turn,reference);
+ const c=catenary(g.L,g.y0,g.y1,S);
+ const y=parabolic?p.chord-4*S*p.fraction*(1-p.fraction):c.y(p.x);
+ return {...p,y,z:zenith(p.range,y),localSag:p.chord-y};
+}
+function checkOffset(g,z,turn,reference='near'){
+ zen(z);
+ const p=offsetStation(g,turn,reference),observedY=p.range*cot(z),localSag=p.chord-observedY;
+ ensure(localSag>0,'Observed sighting is at or above the attachment chord; positive sag cannot be inferred.');
+ function gap(S){return catenary(g.L,g.y0,g.y1,S).y(p.x)-observedY;}
+ let lo=g.L*1e-10,hi=g.L*.2;
+ ensure(gap(lo)>0&&gap(hi)<=0,'Observed angle yields sag outside the positive development-model range.');
+ for(let i=0;i<90;i++){const m=(lo+hi)/2;if(gap(m)>0)lo=m;else hi=m;}
+ const S=(lo+hi)/2;
+ return {S,...offsetFor(g,S,turn,reference)};
+}
+const api={rad,deg,cot,zenith,dms,circleDms,toDms,interpolate,catenary,tangentGeometry,tangentFor,checkTangent,offsetGeometry,offsetFromReadings,alternateOffsetGeometry,stationSide,offsetPositionConflict,offsetStation,offsetFor,checkOffset};
+if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SagEngine=api;
+})(window);
+</script><script>(()=> {
+'use strict';
+const E=window.SagEngine,$=id=>document.getElementById(id);
+if(!E) throw Error('Calculation engine did not load');
+let method='tangent',mode='sag',result=null,isExample=false,records=[];
+const key='field-sag.records.v1';
+const fields=[...$('form').querySelectorAll('input,select')].map(x=>x.id);
+const num=(id)=>{const s=$(id).value.trim();if(!s||!Number.isFinite(Number(s)))throw Error('Enter '+($(id).getAttribute('aria-label')||$(id).labels?.[0]?.textContent||id)+'.');return Number(s);};
+const angle=id=>(id.startsWith('h')?E.circleDms:E.dms)(num(id+'d'),num(id+'m'),num(id+'s'));
+const v=id=>$(id).value;
+const set=(id,value)=>$(id).value=value;
+const fmt=(n,p=2)=>Number.isFinite(n)?n.toLocaleString('en-US',{minimumFractionDigits:p,maximumFractionDigits:p}):'—';
+const feet=n=>{const inch=Math.round(n*12*100)/100,f=Math.floor(inch/12);return f+'′ '+(inch-f*12).toFixed(2)+'″';};
+function text(id,s){$(id).textContent=s;}
+function targetSag(){return E.interpolate(num('t0'),num('s0'),num('t1'),num('s1'),num('temp'));}
+function refreshInterpolation(){try{text('interpolated',fmt(targetSag(),3)+' ft');}catch(e){text('interpolated','—');}}
+function showError(s){text('error',s);$('error').hidden=!s;}
+function setSample(b){isExample=Boolean(b);}
+function changeMethod(m){method=m;for(const b of $('method').children){const a=b.dataset.method===m;b.classList.toggle('active',a);b.setAttribute('aria-pressed',a);}const offset=m==='offset';$('offsetInputs').hidden=!offset;$('tangentInputs').hidden=offset;$('offsetSagPoint').hidden=!offset;$('verticalAngles').hidden=false;text('targetLabel',offset?'Target zenith at selected point':'Target tangent zenith');text('obsHelp',offset?'Measure at H3.':'Measure the tangent zenith.');text('diagramTitle',offset?'Plan view':'Side elevation');$('turnBox').hidden=!offset;invalidate();}
+function changeMode(m){mode=m;for(const b of $('mode').children){const a=b.dataset.mode===m;b.classList.toggle('active',a);b.setAttribute('aria-pressed',a);}const check=m==='check';$('observed').hidden=!check;$('checkBox').hidden=!check;text('resultTitle',check?'Check Cable Sag':'Sag Cable');text('calculate',check?'Calculate actual sag':'Calculate target sag');invalidate();}
+function invalidate(){result=null;showError('');$('geometryDiagnostic').hidden=true;$('geometryDiagnostic').textContent='';text('resultState','AWAITING INPUT');$('resultState').classList.remove('ready');for(const id of ['sagOut','zenOut','turnOut','actualOut','deltaOut'])text(id,'—');text('feetOut','Calculate to update');text('decimalAngle','Degrees · minutes · seconds');text('deltaText','');text('turnDir','');$('warnings').hidden=true;$('details').innerHTML='<p class="helper">Calculation details will appear here.</p>';for(const id of ['print','csv','save'])$(id).disabled=true;refreshInterpolation();safeDraw(null);}
+function projectState(){const state={};for(const id of fields)state[id]=v(id);return state;}
+function renderGeometryDiagnostic(g,S,z0,z1){
+ const box=$('geometryDiagnostic');box.textContent='';box.hidden=false;
+ const title=document.createElement('strong');title.textContent='Geometry conflict — no sighting target issued';box.append(title);
+ const note=document.createElement('p');note.textContent='The straight-line solution places the transit on the opposite side of the near pole from the reported setup. Both alternatives below are diagnostic comparisons only; do not use either for conductor adjustment.';box.append(note);
+ function item(label,value){const r=document.createElement('div');r.className='detail-row';const a=document.createElement('span'),b=document.createElement('strong');a.textContent=label;b.textContent=value;r.append(a,b);box.append(r);}
+ const signed=x=>(x>=0?'+':'')+fmt(x,2);
+ const first=E.offsetFor(g,S,g.normalizedSag,'adjacent',true);
+ item('Full three-pole solution · transit station',signed(-g.u)+' ft');
+ item('Full solution · far − near elevation',signed(g.y1-g.y0)+' ft');
+ item('Full solution · parabolic comparison',E.toDms(first.z).text+' / '+fmt(first.fraction*100,1)+'%');
+ const alt=E.alternateOffsetGeometry(g,z0,z1);
+ if(alt){
+   const p=E.offsetFor(alt,S,g.normalizedSag,'adjacent',true);
+   item('Alternate root · transit station',signed(-alt.u)+' ft');
+   item('Alternate root · far − near elevation',signed(alt.y1-alt.y0)+' ft');
+   item('Alternate root · parabolic comparison',E.toDms(p.z).text+' / '+fmt(p.fraction*100,1)+'%');
+   item('Alternate root · implied adjacent → near angle',E.toDms(alt.predictedH1).text);
+   item('Entered adjacent → near angle',E.toDms(g.h1).text);
+   item('Minimum adjacent length for alternate ray',fmt(alt.minimumAdjacentLength)+' ft (entered '+fmt(g.A)+' ft)');
+ }
+ const end=document.createElement('p');end.textContent='Recheck both span lengths, circle readings and instrument position. A direct horizontal range to a pole or independent survey coordinates can help resolve the geometry.';box.append(end);
+ text('resultState','GEOMETRY CONFLICT');text('sagOut',fmt(S,3)+' ft');text('feetOut','Chart interpolation only');text('decimalAngle','No valid target for the reported setup');
+}
+function calculate(){
+ try{
+  const L=num('span'),S=targetSag(),a0=angle('v1'),a1=angle('v2');let g,p,actual=null,approx=null,warnings=[];
+  if(method==='tangent'){
+   g=E.tangentGeometry(L,num('distance'),a0,a1);p=E.tangentFor(g,S);
+   try{approx=E.tangentFor(g,S,true);}catch(e){}
+   if(p.fraction<1/3||p.fraction>2/3)warnings.push('Target tangent is outside the middle third of the span; setup requires engineering review.');
+   if(mode==='check'){actual=E.checkTangent(g,angle('ob'));if(actual.fraction<1/3||actual.fraction>2/3)warnings.push('Observed tangent is outside the middle third of the span.');}
+  }else{
+   g=E.offsetFromReadings(L,num('adjacent'),angle('h1'),angle('h2'),angle('h3'),a0,a1);
+   const expected=v('stationSide');
+   if(E.offsetPositionConflict(g,expected)){invalidate();showError('The measured angles and distances contradict the reported transit position. No target or sag check issued. See geometry comparison.');renderGeometryDiagnostic(g,S,a0,a1);return null;}
+   if(!expected)warnings.push('Transit position has not been independently confirmed.');
+   const h3=g.normalizedSag,reference='adjacent';p=E.offsetFor(g,S,h3,reference);
+   approx=E.offsetFor(g,S,h3,reference,true);
+   warnings.push('Verify the result against an approved field report.');
+   if(p.fraction<.1||p.fraction>.9)warnings.push('Selected sight point is near an attachment; the sag is less sensitive to a change in midspan sag.');
+   if(Math.min(g.h1,g.h2)<1||g.h1+g.h2>179)warnings.push('Nearly degenerate horizontal geometry: angle errors may be strongly amplified.');
+   if(mode==='check')actual=E.checkOffset(g,angle('ob'),h3,reference);
+  }
+  if(S/L>.05)warnings.push('Sag exceeds 5% of the span; parabolic approximation may differ materially. Review exact model applicability.');
+  const delta=actual?(actual.S-S)*12:null;
+  result={method,mode,L,S,g,p,actual,delta,approx,warnings,inputs:projectState(),sample:isExample,created:new Date().toISOString()};
+  showError('');refreshInterpolation();render(result);
+  return result;
+ }catch(e){invalidate();showError(e.message||String(e));return null;}
+}
+function addDetail(label,value){const row=document.createElement('div');row.className='detail-row';const a=document.createElement('span'),b=document.createElement('strong');a.textContent=label;b.textContent=value;row.append(a,b);$('details').append(row);}
+function render(r){
+ const {g,p,S,L,actual,delta,approx,warnings}=r;
+ text('resultState','CALCULATED · VALIDATION');$('resultState').classList.add('ready');text('sagOut',fmt(S,3)+' ft');text('feetOut',feet(S));text('zenOut',E.toDms(p.z).text);text('decimalAngle',fmt(p.z,6)+'° zenith');
+ if(method==='offset'){text('turnOut',E.toDms(g.rawSag).text);text('turnDir',fmt(g.rawSag,6)+'° · '+E.toDms(p.turn).text+' from near');}
+ if(actual){text('actualOut',fmt(actual.S,3)+' ft');text('deltaOut',(delta>0?'+':'')+fmt(delta,2)+' in');text('deltaText',Math.abs(delta)<.005?'Matches at displayed resolution':delta>0?'More sag than target':'Less sag than target');}
+ $('warnings').hidden=warnings.length===0;text('warnings',warnings.join(' '));$('details').textContent='';
+ addDetail('Attachment elevation difference (far − near)',(g.y1-g.y0>=0?'+':'')+fmt(g.y1-g.y0)+' ft');
+ addDetail('Near height relative to instrument',fmt(g.y0)+' ft');addDetail('Far height relative to instrument',fmt(g.y1)+' ft');
+ addDetail('Sighting point from near',fmt(p.x)+' ft ('+fmt(100*p.fraction,1)+'%)');addDetail('Horizontal sighting distance',fmt(p.range)+' ft');
+ if(approx){addDetail('Parabolic comparison',E.toDms(approx.z).text);addDetail('Exact − parabolic',fmt((p.z-approx.z)*3600,2)+' arcsec');}
+ if(method==='offset'){addDetail('Target sag at chosen point (below chord)',fmt(p.localSag,3)+' ft');addDetail('Parabolic sag at chosen point',fmt(approx.localSag,3)+' ft');if(actual){addDetail('Observed sag at chosen point',fmt(actual.localSag,3)+' ft');addDetail('Local sag deviation',fmt((actual.localSag-p.localSag)*12,2)+' in');}addDetail('Perpendicular transit offset',fmt(g.b)+' ft');addDetail('Transit station relative to near',fmt(-g.u)+' ft');addDetail('Near / far horizontal ranges',fmt(g.r0)+' / '+fmt(g.r1)+' ft');}
+ if(actual){addDetail('Observed sight point from near',fmt(actual.x)+' ft');}
+ for(const id of ['print','csv','save'])$(id).disabled=false;
+ safeDraw(r);
+}
+const svgNS='http://www.w3.org/2000/svg';
+function safeDraw(r){
+ try{draw(r);}catch(e){
+   $('diagram').textContent='';
+   text('diagramCaption','Schematic unavailable in this browser. Review numerical results separately.');
+   console.error('Schematic:',e);
+ }
+}
+function draw(r){
+ const svg=$('diagram');svg.textContent='';
+ const make=(type,attrs,str)=>{const e=document.createElementNS(svgNS,type);Object.entries(attrs).forEach(([k,val])=>e.setAttribute(k,String(val)));if(str!==undefined)e.textContent=str;svg.appendChild(e);return e;};
+ const line=(x1,y1,x2,y2,color='#476572',dash='',width=1.6)=>make('line',{x1,y1,x2,y2,stroke:color,'stroke-width':width,'stroke-dasharray':dash});
+ const dot=(x,y,c='#116e73',rad=4)=>make('circle',{cx:x,cy:y,r:rad,fill:c,stroke:'#fff','stroke-width':1});
+ const label=(x,y,s,c='#34545e',anchor='middle')=>make('text',{x,y,fill:c,'font-size':11,'font-weight':600,'text-anchor':anchor},s);
+ if(method==='offset'){
+   let L=r?.L??1200,A=r?.g.A??900,u=r?.g.u??200,b=r?.g.b??300;
+   const minX=Math.min(-A,-u),maxX=Math.max(L,-u),range=Math.max(maxX-minX,b,1);
+   const scale=Math.min(315/range,135/b);
+   const cw=(v('direction')==='Clockwise')!==Boolean(r?.g.circleReversed),lineY=cw?35:185;
+   const X=x=>35+(x-minX)*scale,Y=()=>lineY,ty=lineY+(cw?1:-1)*b*scale;
+   const tx=X(-u),mid=r?.p.x??L*.65;
+   line(X(-A),Y(),X(L),Y(),'#3b5d68','',2);
+   for(const [x,name] of [[-A,'Adjacent'],[0,'Near'],[L,'Far']]){line(tx,ty,X(x),Y(),'#96aab0','5 4');dot(X(x),Y());label(X(x),Y()+(cw?-12:18),name);}
+   line(tx,ty,X(mid),Y(),'#107b79','',2.8);dot(X(mid),Y(),'#107b79',5);label(X(mid),Y()+(cw?18:-12),'Sag point','#107b79');
+   dot(tx,ty,'#bf7829',6);label(tx,ty+(cw?17:-12),'Transit','#995a12');line(X(-u),Y(),tx,ty,'#bd7829','3 4',1);
+   text('diagramCaption',r?'Green ray: user-selected horizontal sighting intersects the conductor at the calculated station. Mirrored side determined by turn direction.':'Three sight lines locate the instrument; enter H3 to choose the sag point.');
+ }else{
+   const L=r?.L??1200,D=r?.g.D??100,y0=r?.g.y0??50,y1=r?.g.y1??50,S=r?.S??30,c=E.catenary(L,y0,y1,S),p=r?.p||{x:650,y:20};
+   const plot=Array.from({length:101},(_,i)=>[i*L/100,c.y(i*L/100)]);
+   const minY=Math.min(0,...plot.map(a=>a[1])),maxY=Math.max(0,...plot.map(a=>a[1])),h=Math.max(maxY-minY,1);
+   const X=x=>30+(x+D)/(D+L)*340,Y=y=>175-(y-minY)/h*135;
+   const X0=X(0),X1=X(L);line(20,195,380,195,'#c2d3d5');line(X0,Y(y0)-6,X0,195,'#80949a','',2.3);line(X1,Y(y1)-6,X1,195,'#80949a','',2.3);
+   line(X0,Y(y0),X1,Y(y1),'#849da5','4 4');line(X(-D),Y(0),X0,Y(y0),'#bf7829','4 4');line(X(-D),Y(0),X1,Y(y1),'#bf7829','4 4');
+   make('path',{d:plot.map(([x,y],i)=>(i?'L':'M')+X(x)+' '+Y(y)).join(' '),fill:'none',stroke:'#197972','stroke-width':3});
+   line(X(-D),Y(0),X(p.x),Y(p.y),'#bc7425','',2.1);dot(X(p.x),Y(p.y),'#bc7425',5);label(X(p.x),Y(p.y)+16,'Tangent','#995a12');
+   dot(X0,Y(y0));dot(X1,Y(y1));label(X0,Y(y0)-13,'Near');label(X1,Y(y1)-13,'Far');
+   line(X(L/2),Y((y0+y1)/2),X(L/2),Y(c.y(L/2)),'#107b79','4 3',1.5);dot(X(L/2),Y(c.y(L/2)),'#107b79',3);
+   dot(X(-D),Y(0),'#bf7829',5);label(X(-D),Y(0)+18,'Transit','#995a12');label(210,211,r?fmt(L,1)+' ft horizontal sag span':'Horizontal sag span');
+   text('diagramCaption','Green: conductor catenary. Dashed chord establishes vertical midspan sag; amber ray is the calculated tangent. Vertical scale exaggerated.');
+ }
+}
+function storeRecords(){try{localStorage.setItem(key,JSON.stringify(records));return true;}catch(e){showError('Browser storage unavailable. Export CSV before leaving.');return false;}}
+function renderRecords(){
+ text('recordCount',records.length);$('exportAll').disabled=!records.length;$('records').textContent='';
+ if(!records.length){const p=document.createElement('p');p.className='empty';p.textContent='No saved records yet. Calculate a result, then select Save record.';$('records').append(p);return;}
+ records.forEach((r,i)=>{const row=document.createElement('div');row.className='record';const col=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=(r.inputs.projectName||'Untitled')+' · '+(r.inputs.near||'—')+'–'+(r.inputs.far||'—');small.textContent=(r.sample?'Test · ':'')+(r.method==='tangent'?'Tangent':'Offset')+' · '+fmt(r.S,3)+' ft · '+(r.mode==='check'?'Check':'Sag');col.append(strong,small);
+ for(const [label,fn] of [['Load',()=>{for(const id of fields)set(id,r.inputs[id]??'');setSample(r.sample);changeMethod(r.method);changeMode(r.mode);if(r.method==='offset'&&!r.inputs.h3d){showError('This saved record uses the previous midpoint-only model. H2 formerly meant the near-to-far difference. Re-enter H2 and H3 as circle readings from adjacent zero to recalculate.');}else calculate();window.scrollTo({top:0,behavior:'smooth'});}],['Delete',()=>{if(confirm('Delete this browser record?')){records.splice(i,1);storeRecords();renderRecords();}}]]){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=label;b.addEventListener('click',fn);row.append(b);}
+ row.prepend(col);$('records').append(row);});
+}
+function download(content,name,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
+function csvCell(x){let s=String(x??'');if(/^[\s]*[=+@-]/.test(s)&&!/^[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?$/i.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"';}
+function exportCSV(rs){
+ const rows=rs.map(r=>{const i=r.inputs;return {'validation_status':'NOT APPROVED FOR CONSTRUCTION','sample':r.sample,'date':r.created,'project':i.projectName,'near':i.near,'far':i.far,'conductor':i.conductor,'construction':i.construction,'method':r.method,'mode':r.mode,'sag_span_ft':i.span,'adjacent_span_ft':r.method==='offset'?i.adjacent:'','transit_to_near_ft':r.method==='tangent'?i.distance:'','h1_deg':r.method==='offset'?+i.h1d+i.h1m/60+i.h1s/3600:'','h2_deg':r.method==='offset'?+i.h2d+i.h2m/60+i.h2s/3600:'','turn_direction':r.method==='offset'?(i.direction==='Counterclockwise'?'Right to left':'Left to right'):'','reported_transit_side':r.method==='offset'?i.stationSide??'':'','calculated_elevation_difference_ft':r.g.y1-r.g.y0,'horizontal_reference':r.method==='offset'?(i.h3d!==undefined?'adjacent zero':'legacy: H2 measured from near'):'','selected_H3_deg':r.method==='offset'&&i.h3d!==undefined?+i.h3d+i.h3m/60+i.h3s/3600:'','near_zenith_deg':+i.v1d+i.v1m/60+i.v1s/3600,'far_zenith_deg':+i.v2d+i.v2m/60+i.v2s/3600,'lower_temp_F':i.t0,'lower_sag_ft':i.s0,'upper_temp_F':i.t1,'upper_sag_ft':i.s1,'actual_temp_F':i.temp,'creep_F':0,'target_sag_ft':r.S,'target_zenith_deg':r.p.z,'target_horizontal_turn_deg':r.p.turn??'','target_point_ft_from_near':r.p.x,'target_local_sag_ft':r.p.localSag??'','observed_local_sag_ft':r.actual?.localSag??'','actual_zenith_deg':r.actual?+i.obd+i.obm/60+i.obs/3600:'','actual_sag_ft':r.actual?.S??'','deviation_in':r.delta??'','notes':r.warnings.join(' ')};});
+ const heads=Object.keys(rows[0]);download([heads.map(csvCell).join(','),...rows.map(r=>heads.map(h=>csvCell(r[h])).join(','))].join('\r\n'),'Field_Sag_Validation_Records.csv','text/csv;charset=utf-8');
+}
+function runCalculation(e){
+ if(e)e.preventDefault();
+ try{
+   const calculated=calculate();
+   if(window.innerWidth<840 && calculated && $('resultTitle').scrollIntoView){
+     $('resultTitle').scrollIntoView({behavior:'smooth',block:'start'});
+   }
+ }catch(err){
+   result=null;
+   for(const id of ['print','csv','save'])$(id).disabled=true;
+   text('resultState','CALCULATION ERROR');
+   $('resultState').classList.remove('ready');
+   showError('Calculation could not finish: '+(err.message||err)+'. Inputs retained.');
+ }
+}
+$('calculate').addEventListener('click',runCalculation);
+$('form').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&!$('calculate').disabled){runCalculation(e);}});
+$('form').addEventListener('input',()=>{setSample(false);invalidate();});$('form').addEventListener('change',()=>{setSample(false);invalidate();});
+$('method').addEventListener('click',e=>{const m=e.target.dataset.method;if(m&&m!==method)changeMethod(m);});
+$('mode').addEventListener('click',e=>{const m=e.target.dataset.mode;if(m&&m!==mode)changeMode(m);});
+$('reset').addEventListener('click',()=>{for(const id of fields){const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}setSample(false);invalidate();});
+$('save').addEventListener('click',()=>{if(!result)return;const {g,...rest}=result;records.unshift({...rest,g:{...g,beta:undefined}});if(storeRecords()){renderRecords();text('save','Saved');setTimeout(()=>text('save','Save record'),1400);}});
+$('print').addEventListener('click',()=>{if(result)window.print();});
+$('csv').addEventListener('click',()=>{if(result)exportCSV([result]);});$('exportAll').addEventListener('click',()=>{if(records.length)exportCSV(records);});
+$('offline').addEventListener('click',async()=>{try{if(location.protocol==='file:')return alert('This is already an offline HTML file.');const r=await fetch(location.href,{cache:'no-store'});if(!r.ok)throw Error();const s=await r.text();if(!s.includes('Independent educational geometry engine'))throw Error();download(s,'Optical_Sag_Calculator_v0.9.html','text/html;charset=utf-8');}catch(e){alert('Offline copy could not be downloaded. Open the site while connected and try again.');}});
+try{const raw=localStorage.getItem(key);if(raw){const data=JSON.parse(raw);if(Array.isArray(data))records=data.filter(r=>r&&r.inputs&&r.p&&Array.isArray(r.warnings));}}catch(e){}
+changeMethod('tangent');changeMode('sag');
+$('calculate').disabled=false;$('runtimeNotice').hidden=true;
+try{renderRecords();}catch(e){
+  records=[];text('recordCount','0');$('exportAll').disabled=true;
+  text('records','Saved records could not be loaded. Calculations remain available.');
+  console.error('Saved records:',e);
+}
+})();
+</script></body></html>
