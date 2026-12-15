@@ -10,7 +10,7 @@
 @media print{.screen-only,#referencePanel{display:none!important}}
 </style></head>
 <body>
-<header class="top"><div class="brand"><div class="mark"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M8 6v30M34 6v30M3 12h10m16 0h10M8 13q13 23 26 0" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></div><div><div class="brand-title">FIELD SAG <span>CALCULATOR</span></div></div></div><span class="build">VALIDATION BUILD / v0.20</span></header>
+<header class="top"><div class="brand"><div class="mark"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M8 6v30M34 6v30M3 12h10m16 0h10M8 13q13 23 26 0" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></div><div><div class="brand-title">FIELD SAG <span>CALCULATOR</span></div></div></div><span class="build">VALIDATION BUILD / v0.21</span></header>
 <main>
 <div class="intro"><div><h1>Optical sag calculator</h1></div><div class="top-actions"><button type="button" id="offline" class="secondary">Save offline copy</button><button type="button" id="reset" class="secondary">Clear inputs</button></div></div>
 <div id="runtimeNotice" class="alert" role="status"><strong>Calculator has not started.</strong> If this notice stays visible, JavaScript is blocked or startup failed. Open the saved HTML in a full browser, not the Files or chat preview. On a computer, use Chrome, Edge or Safari.</div><div class="alert"><strong>Development &amp; validation only.</strong> Not approved for construction or conductor adjustment. Verify sag convention, survey measurements, model and results against approved project engineering and independently checked examples before operational use. No engineering sag schedules are generated.</div>
@@ -18,7 +18,7 @@
 <div class="workspace">
 <div id="form" role="form" aria-label="Sag calculator inputs">
 <section class="panel" id="project"><div class="panel-title"><span class="section-no">01</span><div><h2>Project and Sag span</h2></div></div>
-<div class="formgrid"><div class="field span2"><label for="projectName">Project / line</label><input id="projectName" placeholder="Project name"></div><div class="field span2" id="jobPresetControls"><label for="savedJob">Saved job data</label><select id="savedJob"><option value="">Select saved job</option></select><div class="job-actions"><button type="button" id="saveJob" class="secondary">Save job data</button><button type="button" id="loadJob" class="secondary" disabled>Load job data</button><button type="button" id="newSpan" class="secondary">New span</button></div><p class="helper" id="jobStatus" role="status">Save job name, wire details and selected phase for reuse. Load job or New span clears span measurements and retains conductor identification. Review phase on every span. Saved jobs stay in this browser.</p></div><div class="field"><label for="near">Near structure</label><input id="near" placeholder="ID"></div><div class="field"><label for="far">Far structure</label><input id="far" placeholder="ID"></div><div class="field"><label for="wireType">Wire type</label><select id="wireType"><option value="">Select wire type</option><option>ACSR</option><option>ACSS</option><option value="T2">T2 / VR2 (twisted pair)</option><option value="Other">Other / manual</option></select></div>
+<div class="formgrid"><div class="field span2"><label for="projectName">Project / line</label><input id="projectName" placeholder="Project name"></div><div class="field span2" id="jobPresetControls"><label for="savedJob">Saved job data</label><select id="savedJob"><option value="">Select saved job</option></select><div class="job-actions"><button type="button" id="saveJob" class="secondary">Save job data</button><button type="button" id="loadJob" class="secondary" disabled>Load job data</button><button type="button" id="newSpan" class="secondary">New span</button></div><p class="helper" id="jobStatus" role="status">Save job name, wire type, size, codeword and construction for reuse. Load job or New span clears phase, conductor notes and span measurements. Saved jobs stay in this browser.</p></div><div class="field"><label for="near">Near structure</label><input id="near" placeholder="ID"></div><div class="field"><label for="far">Far structure</label><input id="far" placeholder="ID"></div><div class="field"><label for="wireType">Wire type</label><select id="wireType"><option value="">Select wire type</option><option>ACSR</option><option>ACSS</option><option value="T2">T2 / VR2 (twisted pair)</option><option value="Other">Other / manual</option></select></div>
 <div class="field"><label for="wireSize">Wire size</label><select id="wireSize" disabled><option value="">Select wire type first</option></select></div>
 <div class="field"><label for="conductorType">Conductor type (codeword)</label><select id="conductorType" disabled><option value="">Select wire size first</option></select></div>
 <div class="field"><label for="phase">Phase / position</label><select id="phase"><option value="">Select phase</option><optgroup label="Vertical position"><option>TOP</option><option>MIDDLE</option><option>BOTTOM</option></optgroup><optgroup label="Phase"><option>A</option><option>B</option><option>C</option></optgroup></select></div>
@@ -60,7 +60,7 @@
 <details class="panel model"><summary>Model &amp; validation notes</summary><p><strong>Conductor identification catalog:</strong> Southwire <a href="https://www.southwire.com/wire-cable/bare-aluminum-overhead-transmission-distribution/acsr/p/SPEC80100" target="_blank" rel="noopener">ACSR SPEC 80100</a> (181), <a href="https://www.southwire.com/wire-cable/bare-aluminum-overhead-transmission-distribution/acss/p/SPEC80110" target="_blank" rel="noopener">ACSS SPEC 80110</a> (103) and <a href="https://assets.southwire.com/adaptivemedia/rendition?clid=SAPDAM&amp;id=23c02019153e088df8739a9ffe10ed478b178d8c&amp;prid=origin" target="_blank" rel="noopener">VR2 technical catalog</a> plus <a href="https://www.southwire.com/wire-cable/bare-aluminum-overhead-transmission-distribution/vr2-acsr-vibration-resistant/p/ALBARE12" target="_blank" rel="noopener">VR2 ACSR product list</a> (86 total twisted-pair options).  T2 sizes refer to one subconductor. The catalog is for identification, not a stock guarantee or engineering input. Other variants and custom products should be entered manually; verify codeword and construction against project documentation.</p><p>Full-precision parabolic chord-to-midpoint sag is the primary model for both tangent and offset, with an exact catenary target comparison where available. The reference comparison selects the larger near-range root. If that root conflicts with the adjacent observation or the reported transit position, the app withholds the target and normal sag result and shows diagnostic measured-sag comparisons only. Matching a reference report does not validate an inconsistent survey.</p><p>Imperial units, initial sag and zero creep are fixed. Offset selected-point convention, linear interpolation and comparison with project-specific field outputs require independent validation. No conductor weight is needed because sag is given. Assumes still-air vertical sag, straight alignment, correctly identified attachment points and calibrated instrument. Does not account for refraction, wind, clamping offsets or construction tolerance.</p><p>Reference: IEEE Std 524-2003, §10.5.1 and §10.5.11.1 (catenary/parabolic geometry and transit observation; middle-third tangent guidance). This prototype is not an implementation certified to that standard.</p><p><strong>Controlled offset test:</strong> the two 1,000 ft spans have equal attachment elevations and a known transit position 250 ft toward the adjacent pole, 2,000 ft laterally off line. Rounded angle inputs reconstruct the selected midpoint (50.0%) and 87°57′44″ zenith. A separate reference calculator returned 52.9% and 87°55′30″, consistent with the alternate two-ray root. That result fails the full straight-line geometry for this setup; it does not establish accuracy or inaccuracy outside this controlled test.</p><p id="regressionSummary">Reference cases not run yet.</p><div id="regressionResults"></div></details>
 </aside>
 </div>
-<footer>FIELD SAG CALCULATOR · v0.20 / Independent validation prototype <span>Engineer-provided inputs · Local browser records</span></footer>
+<footer>FIELD SAG CALCULATOR · v0.21 / Independent validation prototype <span>Engineer-provided inputs · Local browser records</span></footer>
 </main><script>
 /* Startup diagnostics must run before either application script. */
 (function(){
@@ -336,7 +336,7 @@ function restoreFields(inputs){
  if(!inputs.construction&&v('wireType')!=='T2')$('construction').selectedIndex=0;
 }
 const jobKey='field-sag.jobs.v1';
-const jobFields=['projectName','wireType','wireSize','conductorType','conductor','construction','phase'];
+const jobFields=['projectName','wireType','wireSize','conductorType','construction'];
 const lastJobKey='field-sag.last-job.v1';
 let jobs=[];
 function jobStatus(message){text('jobStatus',message);}
@@ -351,7 +351,7 @@ function readJobs(){
    const raw=localStorage.getItem(jobKey);
    if(raw){
      const parsed=JSON.parse(raw);
-     if(Array.isArray(parsed))jobs=parsed.filter(j=>j&&typeof j.projectName==='string'&&j.projectName.trim()).map(j=>{const item={};for(const id of jobFields)item[id]=typeof j[id]==='string'?j[id]:'';return item;});
+     if(Array.isArray(parsed)){jobs=parsed.filter(j=>j&&typeof j.projectName==='string'&&j.projectName.trim()).map(j=>{const item={};for(const id of jobFields)item[id]=typeof j[id]==='string'?j[id]:'';return item;});if(parsed.some(j=>j&&typeof j==='object'&&('phase' in j||'conductor' in j))){try{localStorage.setItem(jobKey,JSON.stringify(jobs));}catch(e){jobStatus('Existing job presets could not be updated in browser storage.');}}}
    }
  }catch(e){jobs=[];jobStatus('Saved job data could not be loaded in this browser.');}
  let last='';try{last=localStorage.getItem(lastJobKey)||'';}catch(e){}refreshJobs(last);
@@ -362,7 +362,7 @@ function saveJob(){
  if(!name){jobStatus('Enter a project / line name before saving job data.');return;}
  const preset={};for(const id of jobFields)preset[id]=v(id);preset.projectName=name;
  const updated=jobs.filter(j=>j.projectName.toLowerCase()!==name.toLowerCase()).concat(preset).sort((a,b)=>a.projectName.localeCompare(b.projectName));
- try{localStorage.setItem(jobKey,JSON.stringify(updated));jobs=updated;set('projectName',name);refreshJobs(name);rememberJob(name);jobStatus('Saved '+name+' — '+(selectedWire(preset)||preset.conductor||'no conductor selected')+'. Wire construction, notes and phase retained; span measurements are not saved with this job.');}
+ try{localStorage.setItem(jobKey,JSON.stringify(updated));jobs=updated;set('projectName',name);refreshJobs(name);rememberJob(name);jobStatus('Saved '+name+' — '+(selectedWire(preset)||'no conductor selected')+'. Wire construction retained; phase, notes and span measurements are not saved with this job.');}
  catch(e){jobStatus('Unable to save job data: browser storage is unavailable.');}
 }
 function loadJob(){
@@ -371,14 +371,14 @@ function loadJob(){
  for(const id of jobFields)if(id!=='wireSize'&&id!=='conductorType')set(id,preset[id]??'');
  updateCatalog(false);set('wireSize',preset.wireSize??'');updateCatalog(true);set('conductorType',preset.conductorType??'');
  if(!preset.construction&&v('wireType')!=='T2')$('construction').selectedIndex=0;
- const missing=['wireType','wireSize','conductorType','phase'].filter(id=>preset[id]&&v(id)!==preset[id]);
+ const missing=['wireType','wireSize','conductorType'].filter(id=>preset[id]&&v(id)!==preset[id]);
  newSpan();rememberJob(preset.projectName);
- jobStatus('Loaded '+preset.projectName+' — '+(selectedWire(projectState())||v('conductor')||'no conductor selected')+'. Span measurements cleared; confirm saved conductor and phase.'+(missing.length?' Some saved selections are unavailable; reselect '+missing.join(', ')+'.':''));
+ jobStatus('Loaded '+preset.projectName+' — '+(selectedWire(projectState())||'no conductor selected')+'. Phase, notes and span measurements cleared; confirm conductor and select phase.'+(missing.length?' Some saved selections are unavailable; reselect '+missing.join(', ')+'.':''));
 }
 function newSpan(){
  for(const id of fields)if(!jobFields.includes(id)){const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}
  setSample(false);invalidate();
- jobStatus('Span measurements cleared. Job name, wire type, size, codeword, construction, notes and phase retained. Confirm phase for the next span.');
+ jobStatus('Phase, conductor notes and span measurements cleared. Job name, wire type, size, codeword and construction retained.');
 }
 function selectedWire(i){
  return [i.wireType,i.wireSize,i.conductorType,i.phase].filter(Boolean).join(' · ');
@@ -400,7 +400,7 @@ function prepareReport(review,message){
  const rows=$('reportInputRows');rows.textContent='';
  const add=(label,value)=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=label;td.textContent=value||'Not entered';tr.append(th,td);rows.append(tr);};
  const dms=id=>i[id+'d']+'° '+i[id+'m']+'′ '+i[id+'s']+'″';
- add('Calculation build / model','v0.20 / parabolic sag');
+ add('Calculation build / model','v0.21 / parabolic sag');
  add('Report created',new Date().toISOString().replace('T',' ').replace(/\.\d+Z$/,' UTC'));
  add('Method / mode',methodName+' / '+(mode==='check'?'Check Cable Sag':'Sag Cable'));if(isExample)add('Data source','Built-in sample input');
  add('Project / line',i.projectName);add('Near / far structure',(i.near||'—')+' / '+(i.far||'—'));
@@ -651,7 +651,7 @@ window.addEventListener('beforeprint',()=>{if(printableReport)openPrintDetails()
 window.addEventListener('afterprint',closePrintDetails);
 $('print').addEventListener('click',()=>{if(printableReport){openPrintDetails();window.print();}});
 $('csv').addEventListener('click',()=>{if(result)exportCSV([result]);});$('exportAll').addEventListener('click',()=>{if(records.length)exportCSV(records);});
-$('offline').addEventListener('click',async()=>{try{if(location.protocol==='file:')return alert('This is already an offline HTML file.');const r=await fetch(location.href,{cache:'no-store'});if(!r.ok)throw Error();const s=await r.text();if(!s.includes('Independent educational geometry engine'))throw Error();download(s,'Optical_Sag_Calculator_v0.20.html','text/html;charset=utf-8');}catch(e){alert('Offline copy could not be downloaded. Open the site while connected and try again.');}});
+$('offline').addEventListener('click',async()=>{try{if(location.protocol==='file:')return alert('This is already an offline HTML file.');const r=await fetch(location.href,{cache:'no-store'});if(!r.ok)throw Error();const s=await r.text();if(!s.includes('Independent educational geometry engine'))throw Error();download(s,'Optical_Sag_Calculator_v0.21.html','text/html;charset=utf-8');}catch(e){alert('Offline copy could not be downloaded. Open the site while connected and try again.');}});
 try{const raw=localStorage.getItem(key);if(raw){const data=JSON.parse(raw);if(Array.isArray(data))records=data.filter(r=>r&&r.inputs&&r.p&&Array.isArray(r.warnings));}}catch(e){}
 updateCatalog(false);readJobs();changeMethod('tangent');changeMode('sag');
 const regression=E.runRegression(),passed=regression.filter(r=>r.pass).length,surveyTests=E.runSurveyRegression(),surveyPassed=surveyTests.filter(r=>r.pass).length,straightTests=E.runStraightRegression(),straightPassed=straightTests.filter(r=>r.pass).length,targetTests=E.runTargetRegression(),targetPassed=targetTests.filter(r=>r.pass).length;
