@@ -9,7 +9,7 @@
 .reference-table th,.reference-table td{font-size:12px;padding:8px 5px;width:auto}.reference-table thead th{font-size:11px;text-align:right}.reference-table thead th:first-child{text-align:left}.reference-table td{font-variant-numeric:tabular-nums}.reference-table td:last-child{font-weight:600}.reference-table td,.reference-table th{overflow-wrap:anywhere}@media print{.reference-table th,.reference-table td{font-size:9pt;padding:4px 5px}.reference-table thead th{font-size:9pt}}
 </style></head>
 <body>
-<header class="top"><div class="brand"><div class="mark"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M8 6v30M34 6v30M3 12h10m16 0h10M8 13q13 23 26 0" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></div><div><div class="brand-title">FIELD SAG <span>CALCULATOR</span></div></div></div><span class="build">VALIDATION BUILD / v0.15</span></header>
+<header class="top"><div class="brand"><div class="mark"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M8 6v30M34 6v30M3 12h10m16 0h10M8 13q13 23 26 0" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></div><div><div class="brand-title">FIELD SAG <span>CALCULATOR</span></div></div></div><span class="build">VALIDATION BUILD / v0.16</span></header>
 <main>
 <div class="intro"><div><h1>Optical sag calculator</h1></div><div class="top-actions"><button type="button" id="offline" class="secondary">Save offline copy</button><button type="button" id="reset" class="secondary">Clear inputs</button></div></div>
 <div id="runtimeNotice" class="alert" role="status"><strong>Calculator has not started.</strong> If this notice stays visible, JavaScript is blocked or startup failed. Open the saved HTML in a full browser, not the Files or chat preview. On a computer, use Chrome, Edge or Safari.</div><div class="alert"><strong>Development &amp; validation only.</strong> Not approved for construction or conductor adjustment. Verify sag convention, survey measurements, model and results against approved project engineering and independently checked examples before operational use. No engineering sag schedules are generated.</div>
@@ -56,7 +56,7 @@
 <details class="panel model"><summary>Model &amp; validation notes</summary><p><strong>Conductor identification catalog:</strong> Southwire <a href="https://www.southwire.com/wire-cable/bare-aluminum-overhead-transmission-distribution/acsr/p/SPEC80100" target="_blank" rel="noopener">ACSR SPEC 80100</a> (181), <a href="https://www.southwire.com/wire-cable/bare-aluminum-overhead-transmission-distribution/acss/p/SPEC80110" target="_blank" rel="noopener">ACSS SPEC 80110</a> (103) and <a href="https://assets.southwire.com/adaptivemedia/rendition?clid=SAPDAM&amp;id=23c02019153e088df8739a9ffe10ed478b178d8c&amp;prid=origin" target="_blank" rel="noopener">VR2 technical catalog</a> plus <a href="https://www.southwire.com/wire-cable/bare-aluminum-overhead-transmission-distribution/vr2-acsr-vibration-resistant/p/ALBARE12" target="_blank" rel="noopener">VR2 ACSR product list</a> (86 total twisted-pair options).  T2 sizes refer to one subconductor. The catalog is for identification, not a stock guarantee or engineering input. Other variants and custom products should be entered manually; verify codeword and construction against project documentation.</p><p>Full-precision parabolic chord-to-midpoint sag is the primary model for both tangent and offset, with an exact catenary target comparison where available. The reference comparison selects the larger near-range root. If that root conflicts with the adjacent observation or the reported transit position, the app withholds the target and normal sag result and shows diagnostic measured-sag comparisons only. Matching a reference report does not validate an inconsistent survey.</p><p>Imperial units, initial sag and zero creep are fixed. Offset selected-point convention, linear interpolation and comparison with project-specific field outputs require independent validation. No conductor weight is needed because sag is given. Assumes still-air vertical sag, straight alignment, correctly identified attachment points and calibrated instrument. Does not account for refraction, wind, clamping offsets or construction tolerance.</p><p>Reference: IEEE Std 524-2003, §10.5.1 and §10.5.11.1 (catenary/parabolic geometry and transit observation; middle-third tangent guidance). This prototype is not an implementation certified to that standard.</p><p><strong>Controlled offset test:</strong> the two 1,000 ft spans have equal attachment elevations and a known transit position 250 ft toward the adjacent pole, 2,000 ft laterally off line. Rounded angle inputs reconstruct the selected midpoint (50.0%) and 87°57′44″ zenith. A separate reference calculator returned 52.9% and 87°55′30″, consistent with the alternate two-ray root. That result fails the full straight-line geometry for this setup; it does not establish accuracy or inaccuracy outside this controlled test.</p><p id="regressionSummary">Reference cases not run yet.</p><div id="regressionResults"></div></details>
 </aside>
 </div>
-<footer>FIELD SAG CALCULATOR · v0.15 / Independent validation prototype <span>Engineer-provided inputs · Local browser records</span></footer>
+<footer>FIELD SAG CALCULATOR · v0.16 / Independent validation prototype <span>Engineer-provided inputs · Local browser records</span></footer>
 </main><script>
 /* Startup diagnostics must run before either application script. */
 (function(){
@@ -235,6 +235,18 @@ function matchReferenceCase(method,L,D,n,p,f,zn,zp,zf){
  }
  return null;
 }
+// New photographed Sag Cable result (shown as Top Bundle, same circle readings as
+// the earlier middle-bundle check). Moose displays zenith to whole arcseconds.
+const targetReference={L:972.4,A:965.5,n:dms(28,2,17),p:dms(36,0,52),f:dms(54,2,26),zn:dms(87,22,9),zf:dms(87,32,39),t0:0,s0:20,t1:70,s1:24.35,temp:40,expected:dms(87,53,4),pct:29.6,displaySag:22.49};
+function matchTargetReference(L,A,n,p,f,zn,zf,S){
+ const r=targetReference,same=(a,b)=>Math.abs(a-b)<1e-8,required=interpolate(r.t0,r.s0,r.t1,r.s1,r.temp);
+ return [L,A,n,p,f,zn,zf,S].every((v,i)=>same(v,[r.L,r.A,r.n,r.p,r.f,r.zn,r.zf,required][i]))?r:null;
+}
+function runTargetRegression(){
+ const r=targetReference;
+ try{const S=interpolate(r.t0,r.s0,r.t1,r.s1,r.temp),full=offsetFromReadings(r.L,r.A,r.n,r.f,r.p,r.zn,r.zf),g=largerOffsetGeometry(full,r.zn,r.zf),p=offsetFor(g,S,g.normalizedSag,'adjacent'),pass=g.diagnosticOnly&&Math.round(p.z*3600)===Math.round(r.expected*3600)&&Number((100*p.fraction).toFixed(1))===r.pct&&Number(S.toFixed(2))===r.displaySag;
+ return [{name:'Photographed 251–250–249 Sag Cable target (diagnostic root)',pass}];}catch(e){return [{name:'Photographed Sag Cable target',pass:false,error:e.message}];}
+}
 function runRegression(){
  const read=s=>{const [d,m]=s.split('.');return dms(+d,+m.slice(0,2),+m.slice(2,4));};
  return regressionCases.map(row=>{
@@ -272,7 +284,7 @@ function runSurveyRegression(){
   test('Reported transit side conflict',()=>offsetPositionConflict(solve(n,f,s,r0,r1,1e-6),'adjacent'))
  ];
 }
-const api={rad,deg,cot,zenith,dms,circleDms,toDms,interpolate,catenary,tangentGeometry,tangentFor,checkTangent,offsetGeometry,offsetFromReadings,surveyedOffset,runSurveyRegression,runStraightRegression,confirmedStraightGeometry,alternateOffsetGeometry,largerOffsetGeometry,runRegression,matchReferenceCase,stationSide,offsetPositionConflict,offsetStation,offsetFor,checkOffset};
+const api={rad,deg,cot,zenith,dms,circleDms,toDms,interpolate,catenary,tangentGeometry,tangentFor,checkTangent,offsetGeometry,offsetFromReadings,surveyedOffset,runSurveyRegression,runStraightRegression,confirmedStraightGeometry,alternateOffsetGeometry,largerOffsetGeometry,runRegression,runTargetRegression,matchReferenceCase,matchTargetReference,stationSide,offsetPositionConflict,offsetStation,offsetFor,checkOffset};
 if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.SagEngine=api;
 })(window);
 </script><script>(()=> {
@@ -379,7 +391,7 @@ function prepareReport(review,message){
  const rows=$('reportInputRows');rows.textContent='';
  const add=(label,value)=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=label;td.textContent=value||'Not entered';tr.append(th,td);rows.append(tr);};
  const dms=id=>i[id+'d']+'° '+i[id+'m']+'′ '+i[id+'s']+'″';
- add('Calculation build / model','v0.15 / parabolic sag');
+ add('Calculation build / model','v0.16 / parabolic sag');
  add('Report created',new Date().toISOString().replace('T',' ').replace(/\.\d+Z$/,' UTC'));
  add('Method / mode',methodName+' / '+(mode==='check'?'Check Cable Sag':'Sag Cable'));if(isExample)add('Data source','Built-in sample input');
  add('Project / line',i.projectName);add('Near / far structure',(i.near||'—')+' / '+(i.far||'—'));
@@ -404,10 +416,17 @@ function showReferenceTable(g,full,ref,fullSag,refSag,reviewOnly){
  row('Transit station from near',fmt(-g.u)+' ft',fmt(ref.station)+' ft');
  const observed=mode==='check'?angle('ob'):null;
  const match=E.matchReferenceCase('offset',g.L,g.A,g.rawNear,g.rawSag,g.rawFar,angle('v1'),observed,angle('v2'));
+ const evidence=[];
  if(match){const matches=Number.isFinite(refSag)&&Number(refSag.toFixed(4))===match.sag&&Number((ref.fraction*100).toFixed(1))===match.percentage;
   row('Recorded Moose measured sag / sighting', '—',fmt(match.sag,4)+' ft / '+fmt(match.percentage,1)+'%');
-  text('referenceEvidence',matches?'Exact photographed input match: reference measured sag and sighting agree at displayed precision. No photographed Moose target zenith is available.':'Exact photographed input match identified; reference result differs from the recorded values. Review required.');
- }else text('referenceEvidence','Reference-model prediction only. No identical photographed check input verified for this calculation. Target zenith has not been validated against Moose Sag Cable output.');
+  evidence.push(matches?'Photographed check input match: reference measured sag and sighting agree at displayed precision.':'Photographed check input match identified; reference result differs. Review required.');
+ }else if(mode==='check')evidence.push('No identical photographed check input verified.');
+ const target=E.matchTargetReference(g.L,g.A,g.rawNear,g.rawSag,g.rawFar,angle('v1'),angle('v2'),targetSag());
+ if(target){const agrees=Math.round(ref.z*3600)===Math.round(target.expected*3600)&&Number((100*ref.fraction).toFixed(1))===target.pct;
+  row('Photographed Moose target zenith', '—',E.toDms(target.expected).text);
+  evidence.push(agrees?'Photographed Sag Cable target and percentage match at Moose display precision (whole arcseconds).':'Photographed Sag Cable input matches but the reference target or location differs. Review required.');
+ }else evidence.push('No identical photographed Moose target verified for these angles and required sag.');
+ text('referenceEvidence',evidence.join(' ')+' Reference agreement does not resolve the transit geometry conflict or establish field approval.');
 }
 function renderGeometryDiagnostic(g,candidate,S,observed,positionConflict){
  const box=$('geometryDiagnostic');box.textContent='';box.hidden=false;
@@ -597,14 +616,14 @@ window.addEventListener('beforeprint',()=>{if(printableReport)openPrintDetails()
 window.addEventListener('afterprint',closePrintDetails);
 $('print').addEventListener('click',()=>{if(printableReport){openPrintDetails();window.print();}});
 $('csv').addEventListener('click',()=>{if(result)exportCSV([result]);});$('exportAll').addEventListener('click',()=>{if(records.length)exportCSV(records);});
-$('offline').addEventListener('click',async()=>{try{if(location.protocol==='file:')return alert('This is already an offline HTML file.');const r=await fetch(location.href,{cache:'no-store'});if(!r.ok)throw Error();const s=await r.text();if(!s.includes('Independent educational geometry engine'))throw Error();download(s,'Optical_Sag_Calculator_v0.15.html','text/html;charset=utf-8');}catch(e){alert('Offline copy could not be downloaded. Open the site while connected and try again.');}});
+$('offline').addEventListener('click',async()=>{try{if(location.protocol==='file:')return alert('This is already an offline HTML file.');const r=await fetch(location.href,{cache:'no-store'});if(!r.ok)throw Error();const s=await r.text();if(!s.includes('Independent educational geometry engine'))throw Error();download(s,'Optical_Sag_Calculator_v0.16.html','text/html;charset=utf-8');}catch(e){alert('Offline copy could not be downloaded. Open the site while connected and try again.');}});
 try{const raw=localStorage.getItem(key);if(raw){const data=JSON.parse(raw);if(Array.isArray(data))records=data.filter(r=>r&&r.inputs&&r.p&&Array.isArray(r.warnings));}}catch(e){}
 updateCatalog(false);readJobs();changeMethod('tangent');changeMode('sag');
-const regression=E.runRegression(),passed=regression.filter(r=>r.pass).length,surveyTests=E.runSurveyRegression(),surveyPassed=surveyTests.filter(r=>r.pass).length,straightTests=E.runStraightRegression(),straightPassed=straightTests.filter(r=>r.pass).length;
-text('regressionSummary',passed+' / '+regression.length+' reference numerical comparisons passed; includes three diagnostic-only conflicts. '+surveyPassed+' / '+surveyTests.length+' synthetic surveyed-geometry tests passed; '+straightPassed+' / '+straightTests.length+' straight-line root tests passed. Reference agreement is not engineering approval.');
+const regression=E.runRegression(),passed=regression.filter(r=>r.pass).length,surveyTests=E.runSurveyRegression(),surveyPassed=surveyTests.filter(r=>r.pass).length,straightTests=E.runStraightRegression(),straightPassed=straightTests.filter(r=>r.pass).length,targetTests=E.runTargetRegression(),targetPassed=targetTests.filter(r=>r.pass).length;
+text('regressionSummary',passed+' / '+regression.length+' reference numerical comparisons passed; includes three diagnostic-only conflicts. '+surveyPassed+' / '+surveyTests.length+' synthetic surveyed-geometry tests passed; '+straightPassed+' / '+straightTests.length+' straight-line root tests passed; '+targetPassed+' / '+targetTests.length+' photographed target comparisons passed. Reference agreement is not engineering approval.');
 for(const r of regression){const line=document.createElement('p');line.textContent=r.name+': '+(r.pass?'PASS':'FAIL')+(r.error?' — '+r.error:' — '+r.sag.toFixed(4)+' ft / '+r.percentage+'%')+(r.diagnostic?' (geometry conflict; diagnostic only)':'');$('regressionResults').append(line);}
-for(const r of [...surveyTests,...straightTests]){const line=document.createElement('p');line.textContent=r.name+': '+(r.pass?'PASS':'FAIL')+(r.error?' — '+r.error:'');$('regressionResults').append(line);}
-if(passed!==regression.length||surveyPassed!==surveyTests.length||straightPassed!==straightTests.length){$('calculate').disabled=true;text('runtimeNotice','Reference self-test failed; calculation disabled.');}else{$('calculate').disabled=false;$('runtimeNotice').hidden=true;}
+for(const r of [...surveyTests,...straightTests,...targetTests]){const line=document.createElement('p');line.textContent=r.name+': '+(r.pass?'PASS':'FAIL')+(r.error?' — '+r.error:'');$('regressionResults').append(line);}
+if(passed!==regression.length||surveyPassed!==surveyTests.length||straightPassed!==straightTests.length||targetPassed!==targetTests.length){$('calculate').disabled=true;text('runtimeNotice','Reference self-test failed; calculation disabled.');}else{$('calculate').disabled=false;$('runtimeNotice').hidden=true;}
 try{renderRecords();}catch(e){
   records=[];text('recordCount','0');$('exportAll').disabled=true;
   text('records','Saved records could not be loaded. Calculations remain available.');
