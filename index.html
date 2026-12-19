@@ -8,9 +8,45 @@
 @media print{@page{margin:14mm}body{font-size:11pt}.top{padding:0!important}.intro{margin:5px 0}.intro h1{font-size:19pt}.workspace>#form,.diagram,.intro~.alert,#runtimeNotice{display:none!important}.workspace>aside,.result-panel{width:100%!important;max-width:none!important;position:static!important}.result-panel{break-inside:auto!important;border:0!important;padding:0!important;margin:0!important;overflow:visible!important}.report-table{font-size:10pt;margin:5px 0 12px}.report-table th,.report-table td{padding:5px 7px;border-bottom:1px solid #aaa}.report-table td strong{font-size:13pt}.report-table tr,.detail-row{break-inside:avoid}.report-disclosure{border:0;padding:5px 0;margin:8px 0;break-inside:auto}.report-disclosure summary{font-size:11pt;list-style:none;border-bottom:1px solid #888;padding:3px 0}.report-disclosure summary::-webkit-details-marker{display:none}.report-meta,.report-footer{font-size:10pt}.validation-message{border:1px solid #666;background:white!important;color:#111!important}.geometry-diagnostic{background:white!important;color:#111!important;border:1px solid #777;break-inside:auto;padding:8px}.geometry-diagnostic p,.geometry-diagnostic strong,.geometry-diagnostic .detail-row,.geometry-diagnostic .detail-row strong{color:#111!important}.warnings{background:white!important;color:#111!important}.state{color:#111!important;background:white!important}.report-table thead{background:white!important}.result-actions{display:none!important}}
 .reference-table th,.reference-table td{font-size:12px;padding:8px 5px;width:auto}.reference-table thead th{font-size:11px;text-align:right}.reference-table thead th:first-child{text-align:left}.reference-table td{font-variant-numeric:tabular-nums}.reference-table td:last-child{font-weight:600}.reference-table td,.reference-table th{overflow-wrap:anywhere}@media print{.reference-table th,.reference-table td{font-size:9pt;padding:4px 5px}.reference-table thead th{font-size:9pt}}
 @media print{.screen-only,#referencePanel{display:none!important}}
+</style><style>.photo-angle .dms {display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) minmax(100px,auto);gap:6px;align-items:center}
+.photo-angle .dms .unit{min-width:0}
+.photo-angle .dms input{min-width:0;width:100%;font-size:16px;padding-left:7px;padding-right:16px}
+.photo-angle .dms .unit span{right:5px}
+.photo-angle .dms input::placeholder{font-size:13px}
+.angle-photo{display:inline-flex;gap:5px;align-items:center;justify-content:center;min-height:44px;white-space:nowrap;font-size:13px;padding:6px 9px;border:1px solid #0f6668;border-radius:8px;color:#0f6668;background:#fff}
+.angle-photo svg{width:16px;height:16px;flex:none}
+.photo-guide{margin:5px 0 12px;color:#405967;font-size:13px}
+#photoReview,#photoSource{width:min(440px,calc(100vw - 28px));max-height:85vh;max-height:85dvh;overflow:auto;border:1px solid #bdcdd1;border-radius:12px;padding:17px;color:#182e3a;background:#fff}
+#photoReview::backdrop,#photoSource::backdrop{background:rgba(18,42,58,.60)}
+#photoReview h2,#photoSource h2{margin:0 0 7px;font-size:19px}
+#photoReview p,#photoSource p{margin:8px 0;font-size:14px}
+#photoPreview{display:block;max-width:100%;max-height:31vh;margin:10px auto;object-fit:contain}
+#photoPreview[hidden],#photoUse[hidden],#photoRetry[hidden]{display:none}
+#photoValue{display:block;font-variant-numeric:tabular-nums;font-size:25px;margin:8px 0}
+.photo-review-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.photo-review-actions button{min-height:44px}
+#photoAfterStatus{font-size:13px;margin:4px 0;color:#0f6668}
+@media(max-width:365px){.photo-angle .dms{grid-template-columns:repeat(3,minmax(0,1fr)) 86px;gap:4px}.angle-photo{gap:3px;font-size:12px;padding:4px}.angle-photo svg{width:13px}}
+@media print{.angle-photo,.photo-guide,#photoReview,#photoSource,#photoAfterStatus{display:none!important}}
+
+#photoDraft[hidden]{display:none}
+.photo-draft-row{display:grid;grid-template-columns:34px repeat(3,minmax(0,1fr));gap:6px;align-items:center;margin:8px 0}
+.photo-draft-row b{font-size:14px}
+.photo-draft-row input{min-width:0;width:100%;font-size:16px;padding:7px 5px;min-height:42px}
+#photoConfirmLabel{display:flex;align-items:flex-start;gap:8px;font-size:14px;color:#182e3a}
+#photoConfirm{width:20px;height:20px;margin:0;flex:none}
+#photoDraftNote{color:#995a12;min-height:20px}
+#photoValue{font-size:20px}
+
+#reportPhotos[hidden]{display:none}
+#reportPhotoTitle{font-size:1.07rem;margin:13px 0 8px}
+.report-photo{margin:8px 0 14px;break-inside:avoid;page-break-inside:avoid}
+.report-photo img{display:block;max-width:100%;max-height:340px;object-fit:contain;border:1px solid #d6e0e3;border-radius:4px}
+.report-photo figcaption{margin-top:5px;font-size:.86rem;color:#405967}
+@media print{#reportPhotoTitle{break-after:avoid}.report-photo img{max-height:95mm;max-width:100%}.report-photo figcaption{color:#111}}
 </style></head>
 <body>
-<header class="top"><div class="brand"><div class="mark"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M8 6v30M34 6v30M3 12h10m16 0h10M8 13q13 23 26 0" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></div><div><div class="brand-title">FIELD SAG <span>CALCULATOR</span></div></div></div><span class="build">VALIDATION BUILD / v0.21</span></header>
+<header class="top"><div class="brand"><div class="mark"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M8 6v30M34 6v30M3 12h10m16 0h10M8 13q13 23 26 0" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></div><div><div class="brand-title">FIELD SAG <span>CALCULATOR</span></div></div></div><span class="build">VALIDATION BUILD / v0.22-beta.1</span></header>
 <main>
 <div class="intro"><div><h1>Optical sag calculator</h1></div><div class="top-actions"><button type="button" id="offline" class="secondary">Save offline copy</button><button type="button" id="reset" class="secondary">Clear inputs</button></div></div>
 <div id="runtimeNotice" class="alert" role="status"><strong>Calculator has not started.</strong> If this notice stays visible, JavaScript is blocked or startup failed. Open the saved HTML in a full browser, not the Files or chat preview. On a computer, use Chrome, Edge or Safari.</div><div class="alert"><strong>Development &amp; validation only.</strong> Not approved for construction or conductor adjustment. Verify sag convention, survey measurements, model and results against approved project engineering and independently checked examples before operational use. No engineering sag schedules are generated.</div>
@@ -27,7 +63,7 @@
 <div class="schedule"><div class="schedule-head"><span></span><span>Temperature (°F)</span><span>Midspan sag (ft)</span></div><div class="schedule-row"><label for="t0">Lower</label><input id="t0" aria-label="Lower temperature" type="number" step="any" placeholder="°F"><input id="s0" aria-label="Lower temperature sag" type="number" step="any" placeholder="ft"></div><div class="schedule-row"><label for="t1">Upper</label><input id="t1" aria-label="Upper temperature" type="number" step="any" placeholder="°F"><input id="s1" aria-label="Upper temperature sag" type="number" step="any" placeholder="ft"></div></div>
 <div class="field actual-temp"><label for="temp">Actual conductor temperature</label><div class="unit"><input id="temp" type="number" step="any" placeholder="Measured temperature"><span>°F</span></div></div>
 <div class="miniresult"><span>Issued chart midspan sag (input basis)</span><strong id="interpolated">—</strong></div></section>
-<section class="panel"><div class="panel-title"><span class="section-no">03</span><div><h2>Transit measurements</h2></div></div>
+<section class="panel"><div class="panel-title"><span class="section-no">03</span><div><h2>Transit measurements</h2></div></div><p class="photo-guide">Take a photo to draft angle inputs, then check them before calculating. Confirmed photos appear on the report and are stored in this browser when you save the span.</p><div id="photoAfterStatus" aria-live="polite"></div>
 <div id="tangentInputs"><div class="field"><label for="distance">Transit to near attachment · horizontal distance</label><div class="unit"><input id="distance" type="number" step="any" min="0" placeholder="0.00"><span>ft</span></div></div></div>
 <div id="offsetInputs" hidden><div class="formgrid"><div class="field"><label for="adjacent">Adjacent span length</label><div class="unit"><input id="adjacent" type="number" step="any" min="0" placeholder="0.00"><span>ft</span></div></div><div class="field"><label for="direction">Horizontal sight direction</label><select id="direction"><option value="Clockwise">Left to right</option><option value="Counterclockwise">Right to left</option></select></div><div class="field span2"><label for="stationSide">Transit position relative to sag span</label><select id="stationSide"><option value="">Not specified</option><option value="adjacent">Adjacent-span side</option><option value="sag">Sag-span side</option></select></div><div class="field span2"><label for="alignment">Adjacent and sag-span wire attachment alignment</label><select id="alignment"><option value="">Not confirmed</option><option value="straight">Straight / collinear in plan, confirmed</option><option value="notstraight">Line angle or non-collinear attachment points</option></select><p class="helper">Confirm that the horizontal span lengths and H readings represent the same aligned wire attachment positions. For a line angle, use independent attachment ranges below.</p></div></div><details class="report-disclosure"><summary>Independent attachment ranges (resolve geometry conflict)</summary><p class="helper">Optional alternate geometry. Enter both independently surveyed horizontal distances from the transit to the actual near and far conductor attachment points, plus the project engineer’s permitted span closure error. Do not enter calculated reference ranges as measurements. Use H1/V1 and H2/V2 for the very same attachment points that were ranged (not the pole center if different). H3 is the conductor sight. The adjacent sight is then a circle reference only; the adjacent span need not be collinear.</p><div class="formgrid"><div class="field"><label for="rangeNear">Measured horizontal range · near (ft)</label><input id="rangeNear" type="number" min="0" step="any"></div><div class="field"><label for="rangeFar">Measured horizontal range · far (ft)</label><input id="rangeFar" type="number" min="0" step="any"></div><div class="field span2"><label for="closureTolerance">Engineer-specified span closure tolerance (ft)</label><input id="closureTolerance" type="number" min="0" step="any"></div></div></details><p class="helper">Zero on the adjacent pole center. H1 near pole, H2 far pole, H3 conductor sighting share this zero. V1 near, V2 far, measured zenith at conductor.</p><div class="angle-grid" id="horizontalAngles"><div class="angle"><label for="h1d">H1 · Near pole center (adjacent zero)</label><div class="dms"><div class="unit"><input id="h1d" type="number" step="1" min="0" aria-label="H1 · Near pole center (adjacent zero) Degrees" placeholder="Degrees"><span>°</span></div><div class="unit"><input id="h1m" type="number" step="1" min="0" aria-label="H1 · Near pole center (adjacent zero) Minutes" placeholder="Minutes"><span>′</span></div><div class="unit"><input id="h1s" type="number" step="any" min="0" aria-label="H1 · Near pole center (adjacent zero) Seconds" placeholder="Seconds"><span>″</span></div></div></div><div class="angle"><label for="h2d">H2 · Far pole center (adjacent zero)</label><div class="dms"><div class="unit"><input id="h2d" type="number" step="1" min="0" aria-label="H2 · Far pole center (adjacent zero) Degrees" placeholder="Degrees"><span>°</span></div><div class="unit"><input id="h2m" type="number" step="1" min="0" aria-label="H2 · Far pole center (adjacent zero) Minutes" placeholder="Minutes"><span>′</span></div><div class="unit"><input id="h2s" type="number" step="any" min="0" aria-label="H2 · Far pole center (adjacent zero) Seconds" placeholder="Seconds"><span>″</span></div></div></div></div></div>
 <div class="angle-grid" id="verticalAngles"><div class="angle"><label for="v1d">V1 · Near vertical angle (zenith)</label><div class="dms"><div class="unit"><input id="v1d" type="number" step="1" min="0" aria-label="V1 · Near vertical angle (zenith) Degrees" placeholder="Degrees"><span>°</span></div><div class="unit"><input id="v1m" type="number" step="1" min="0" aria-label="V1 · Near vertical angle (zenith) Minutes" placeholder="Minutes"><span>′</span></div><div class="unit"><input id="v1s" type="number" step="any" min="0" aria-label="V1 · Near vertical angle (zenith) Seconds" placeholder="Seconds"><span>″</span></div></div></div><div class="angle"><label for="v2d">V2 · Far vertical angle (zenith)</label><div class="dms"><div class="unit"><input id="v2d" type="number" step="1" min="0" aria-label="V2 · Far vertical angle (zenith) Degrees" placeholder="Degrees"><span>°</span></div><div class="unit"><input id="v2m" type="number" step="1" min="0" aria-label="V2 · Far vertical angle (zenith) Minutes" placeholder="Minutes"><span>′</span></div><div class="unit"><input id="v2s" type="number" step="any" min="0" aria-label="V2 · Far vertical angle (zenith) Seconds" placeholder="Seconds"><span>″</span></div></div></div></div>
@@ -53,14 +89,14 @@
 <details id="validationDetails" class="report-disclosure"><summary>Survey &amp; validation details</summary><div id="warnings" class="warnings" hidden></div><div id="geometryDiagnostic" class="geometry-diagnostic" hidden></div><div class="details" id="details"><p class="helper">Calculation details will appear here.</p></div></details>
 <details id="reportInputs" class="report-disclosure" hidden><summary>Recorded inputs &amp; report information</summary><table class="report-table input-table"><tbody id="reportInputRows"></tbody></table></details>
 <div class="diagram" id="resultDiagram"><div class="diagram-label"><strong id="diagramTitle">Side elevation</strong><span>SCHEMATIC</span></div><svg id="diagram" viewBox="0 0 400 220" role="img" aria-label="Conductor geometry and transit sighting"></svg><div id="diagramCaption" class="helper"></div></div>
-<p id="reportFooter" class="report-footer" hidden>For engineering review only. Not approved for construction or conductor adjustment.</p>
+<section id="reportPhotos" aria-labelledby="reportPhotoTitle" hidden><h2 id="reportPhotoTitle">Transit photos</h2><div id="reportPhotoRows"></div></section><p id="reportFooter" class="report-footer" hidden>For engineering review only. Not approved for construction or conductor adjustment.</p>
 <div class="result-actions"><button type="button" id="print" class="secondary" disabled>Print / Save PDF</button><button type="button" id="csv" class="secondary" disabled>Export CSV</button></div></div>
 <details id="referencePanel" class="panel screen-only" hidden aria-label="Reference model comparison"><summary>Reference comparison (screen only)</summary><p class="helper" id="referenceNote"></p><table class="report-table reference-table" aria-label="Reference and independent results"><thead><tr><th scope="col">Calculation</th><th scope="col">Three-pole model</th><th scope="col">Reference model</th></tr></thead><tbody id="referenceRows"></tbody></table><p class="helper" id="referenceEvidence"></p></details>
 <section class="panel saved"><div class="panel-title"><div><h2>Saved span records</h2><p>Stored in this browser, not uploaded.</p></div><span class="record-count" id="recordCount">0</span></div><div id="records"></div><button type="button" id="exportAll" class="secondary" disabled>Export all records</button></section>
 <details class="panel model"><summary>Model &amp; validation notes</summary><p><strong>Conductor identification catalog:</strong> Southwire <a href="https://www.southwire.com/wire-cable/bare-aluminum-overhead-transmission-distribution/acsr/p/SPEC80100" target="_blank" rel="noopener">ACSR SPEC 80100</a> (181), <a href="https://www.southwire.com/wire-cable/bare-aluminum-overhead-transmission-distribution/acss/p/SPEC80110" target="_blank" rel="noopener">ACSS SPEC 80110</a> (103) and <a href="https://assets.southwire.com/adaptivemedia/rendition?clid=SAPDAM&amp;id=23c02019153e088df8739a9ffe10ed478b178d8c&amp;prid=origin" target="_blank" rel="noopener">VR2 technical catalog</a> plus <a href="https://www.southwire.com/wire-cable/bare-aluminum-overhead-transmission-distribution/vr2-acsr-vibration-resistant/p/ALBARE12" target="_blank" rel="noopener">VR2 ACSR product list</a> (86 total twisted-pair options).  T2 sizes refer to one subconductor. The catalog is for identification, not a stock guarantee or engineering input. Other variants and custom products should be entered manually; verify codeword and construction against project documentation.</p><p>Full-precision parabolic chord-to-midpoint sag is the primary model for both tangent and offset, with an exact catenary target comparison where available. The reference comparison selects the larger near-range root. If that root conflicts with the adjacent observation or the reported transit position, the app withholds the target and normal sag result and shows diagnostic measured-sag comparisons only. Matching a reference report does not validate an inconsistent survey.</p><p>Imperial units, initial sag and zero creep are fixed. Offset selected-point convention, linear interpolation and comparison with project-specific field outputs require independent validation. No conductor weight is needed because sag is given. Assumes still-air vertical sag, straight alignment, correctly identified attachment points and calibrated instrument. Does not account for refraction, wind, clamping offsets or construction tolerance.</p><p>Reference: IEEE Std 524-2003, §10.5.1 and §10.5.11.1 (catenary/parabolic geometry and transit observation; middle-third tangent guidance). This prototype is not an implementation certified to that standard.</p><p><strong>Controlled offset test:</strong> the two 1,000 ft spans have equal attachment elevations and a known transit position 250 ft toward the adjacent pole, 2,000 ft laterally off line. Rounded angle inputs reconstruct the selected midpoint (50.0%) and 87°57′44″ zenith. A separate reference calculator returned 52.9% and 87°55′30″, consistent with the alternate two-ray root. That result fails the full straight-line geometry for this setup; it does not establish accuracy or inaccuracy outside this controlled test.</p><p id="regressionSummary">Reference cases not run yet.</p><div id="regressionResults"></div></details>
 </aside>
 </div>
-<footer>FIELD SAG CALCULATOR · v0.21 / Independent validation prototype <span>Engineer-provided inputs · Local browser records</span></footer>
+<footer>FIELD SAG CALCULATOR · v0.22-beta.1 / Independent validation prototype <span>Engineer-provided inputs · Local browser records</span></footer>
 </main><script>
 /* Startup diagnostics must run before either application script. */
 (function(){
@@ -376,6 +412,7 @@ function loadJob(){
  jobStatus('Loaded '+preset.projectName+' — '+(selectedWire(projectState())||'no conductor selected')+'. Phase, notes and span measurements cleared; confirm conductor and select phase.'+(missing.length?' Some saved selections are unavailable; reselect '+missing.join(', ')+'.':''));
 }
 function newSpan(){
+ window.TransitPhotoEvidence?.clear();
  for(const id of fields)if(!jobFields.includes(id)){const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}
  setSample(false);invalidate();
  jobStatus('Phase, conductor notes and span measurements cleared. Job name, wire type, size, codeword and construction retained.');
@@ -390,7 +427,7 @@ function showError(s){text('error',s);$('error').hidden=!s;}
 function setSample(b){isExample=Boolean(b);}
 function changeMethod(m){method=m;for(const b of $('method').children){const a=b.dataset.method===m;b.classList.toggle('active',a);b.setAttribute('aria-pressed',a);}const offset=m==='offset';$('offsetInputs').hidden=!offset;$('tangentInputs').hidden=offset;$('offsetSagPoint').hidden=!offset;$('verticalAngles').hidden=false;text('targetLabel',offset?'Target zenith at selected point':'Target tangent zenith');text('obsHelp',offset?'Measure at H3.':'Measure the tangent zenith.');text('diagramTitle',offset?'Plan view':'Side elevation');$('turnBox').hidden=!offset;invalidate();}
 function changeMode(m){mode=m;for(const b of $('mode').children){const a=b.dataset.mode===m;b.classList.toggle('active',a);b.setAttribute('aria-pressed',a);}const check=m==='check';$('observed').hidden=!check;$('checkBox').hidden=!check;text('resultTitle',check?'Check Cable Sag':'Sag Cable');text('calculate',check?'Calculate actual sag':'Calculate target sag');invalidate();}
-function invalidate(){$('midspanSummary').hidden=true;$('midspanActualSummary').hidden=true;for(const id of ['midspanTargetOut','midspanActualOut','midspanDeltaOut'])text(id,'—');text('midspanDeltaText','');$('referencePanel').open=false;$('referencePanel').hidden=true;$('referenceRows').textContent='';result=null;printableReport=false;$('validationMessage').hidden=true;$('reportMeta').hidden=true;$('reportInputs').hidden=true;$('reportFooter').hidden=true;$('validationDetails').open=false;$('reportInputs').open=false;$('resultDiagram').hidden=false;$('turnBox').hidden=method!=='offset';text('targetLabel',method==='offset'?'Target zenith at selected point':'Target tangent zenith');text('sagLabel',method==='offset'?'Required sag at H3':'Required midspan sag');text('actualLabel',method==='offset'?'Measured sag at H3':'Measured midspan sag');text('deltaLabel',method==='offset'?'H3 measured − required':'Measured − required');text('pointLabel','Sighting location from near');text('pointOut','—');text('pointDistance','');showError('');$('geometryDiagnostic').hidden=true;$('geometryDiagnostic').textContent='';text('resultState','AWAITING INPUT');$('resultState').classList.remove('ready');for(const id of ['sagOut','zenOut','turnOut','actualOut','deltaOut'])text(id,'—');text('feetOut','Calculate to update');text('decimalAngle','Degrees · minutes · seconds');text('deltaText','');text('turnDir','');$('warnings').hidden=true;$('details').innerHTML='<p class="helper">Calculation details will appear here.</p>';for(const id of ['print','csv','save'])$(id).disabled=true;refreshInterpolation();safeDraw(null);}
+function invalidate(){window.TransitPhotoEvidence?.render([]);$('midspanSummary').hidden=true;$('midspanActualSummary').hidden=true;for(const id of ['midspanTargetOut','midspanActualOut','midspanDeltaOut'])text(id,'—');text('midspanDeltaText','');$('referencePanel').open=false;$('referencePanel').hidden=true;$('referenceRows').textContent='';result=null;printableReport=false;$('validationMessage').hidden=true;$('reportMeta').hidden=true;$('reportInputs').hidden=true;$('reportFooter').hidden=true;$('validationDetails').open=false;$('reportInputs').open=false;$('resultDiagram').hidden=false;$('turnBox').hidden=method!=='offset';text('targetLabel',method==='offset'?'Target zenith at selected point':'Target tangent zenith');text('sagLabel',method==='offset'?'Required sag at H3':'Required midspan sag');text('actualLabel',method==='offset'?'Measured sag at H3':'Measured midspan sag');text('deltaLabel',method==='offset'?'H3 measured − required':'Measured − required');text('pointLabel','Sighting location from near');text('pointOut','—');text('pointDistance','');showError('');$('geometryDiagnostic').hidden=true;$('geometryDiagnostic').textContent='';text('resultState','AWAITING INPUT');$('resultState').classList.remove('ready');for(const id of ['sagOut','zenOut','turnOut','actualOut','deltaOut'])text(id,'—');text('feetOut','Calculate to update');text('decimalAngle','Degrees · minutes · seconds');text('deltaText','');text('turnDir','');$('warnings').hidden=true;$('details').innerHTML='<p class="helper">Calculation details will appear here.</p>';for(const id of ['print','csv','save'])$(id).disabled=true;refreshInterpolation();safeDraw(null);}
 function projectState(){const state={};for(const id of fields)state[id]=v(id);return state;}
 function prepareReport(review,message){
  const i=projectState(), methodName=method==='offset'?'Offset · 2 Span':'Tangent · 2 Span';
@@ -400,7 +437,7 @@ function prepareReport(review,message){
  const rows=$('reportInputRows');rows.textContent='';
  const add=(label,value)=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=label;td.textContent=value||'Not entered';tr.append(th,td);rows.append(tr);};
  const dms=id=>i[id+'d']+'° '+i[id+'m']+'′ '+i[id+'s']+'″';
- add('Calculation build / model','v0.21 / parabolic sag');
+ add('Calculation build / model','v0.22-beta.1 / parabolic sag');
  add('Report created',new Date().toISOString().replace('T',' ').replace(/\.\d+Z$/,' UTC'));
  add('Method / mode',methodName+' / '+(mode==='check'?'Check Cable Sag':'Sag Cable'));if(isExample)add('Data source','Built-in sample input');
  add('Project / line',i.projectName);add('Near / far structure',(i.near||'—')+' / '+(i.far||'—'));
@@ -412,7 +449,7 @@ function prepareReport(review,message){
  add('V1 · near zenith',dms('v1'));add('V2 · far zenith',dms('v2'));
  if(mode==='check')add('Observed conductor zenith',dms('ob'));
  add('Reference self-tests',$('regressionSummary').textContent);
- $('reportInputs').hidden=false;printableReport=true;$('print').disabled=false;
+ $('reportInputs').hidden=false;window.TransitPhotoEvidence?.render(window.TransitPhotoEvidence.snapshot(method,mode,i));printableReport=true;$('print').disabled=false;
 }
 function differenceText(feetDifference){
  if(!Number.isFinite(feetDifference))return '—';
@@ -530,7 +567,7 @@ function calculate(){
   }
   if(S/(g.L||L)>.05)warnings.push('Sag exceeds 5% of the span; parabolic approximation may differ materially. Review exact model applicability.');
   const delta=actual?(actual.S-S)*12:null;
-  result={model:g.surveyed?'parabolic-surveyed-v0.13':g.straightConfirmed?'parabolic-collinear-v0.14':'parabolic-v0.11',method,mode,L:g.L||L,S,g,p,actual,delta,approx,warnings,referenceComparison,inputs:projectState(),sample:isExample,created:new Date().toISOString()};
+  result={model:g.surveyed?'parabolic-surveyed-v0.13':g.straightConfirmed?'parabolic-collinear-v0.14':'parabolic-v0.11',method,mode,L:g.L||L,S,g,p,actual,delta,approx,warnings,referenceComparison,inputs:projectState(),transitPhotos:window.TransitPhotoEvidence?.snapshot(method,mode,projectState())||[],sample:isExample,created:new Date().toISOString()};
   showError('');refreshInterpolation();render(result);
   return result;
  }catch(e){invalidate();showError(e.message||String(e));return null;}
@@ -601,12 +638,17 @@ function draw(r){
    text('diagramCaption','Green: parabolic conductor profile. Dashed chord establishes vertical midspan sag; amber ray is the calculated tangent. Vertical scale exaggerated.');
  }
 }
-function storeRecords(){try{localStorage.setItem(key,JSON.stringify(records));return true;}catch(e){showError('Browser storage unavailable. Export CSV before leaving.');return false;}}
+function storeRecords(){try{localStorage.setItem(key,JSON.stringify(records));return true;}catch(e){showError('Browser storage unavailable. Use Print / Save PDF to keep the report and any photos.');return false;}}
 function renderRecords(){
  text('recordCount',records.length);$('exportAll').disabled=!records.length;$('records').textContent='';
  if(!records.length){const p=document.createElement('p');p.className='empty';p.textContent='No saved records yet. Calculate a result, then select Save record.';$('records').append(p);return;}
- records.forEach((r,i)=>{const row=document.createElement('div');row.className='record';const col=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=(r.inputs.projectName||'Untitled')+' · '+(r.inputs.near||'—')+'–'+(r.inputs.far||'—');small.textContent=(selectedWire(r.inputs)?selectedWire(r.inputs)+' · ':'')+(r.sample?'Test · ':'')+(r.method==='tangent'?'Tangent':'Offset')+' · '+(r.method==='offset'&&Number.isFinite(r.p.localSag)?fmt(r.p.localSag,3)+' ft at H3':fmt(r.S,3)+' ft midspan')+' · '+(r.mode==='check'?'Check':'Sag');col.append(strong,small);
- for(const [label,fn] of [['Load',()=>{restoreFields(r.inputs);setSample(r.sample);changeMethod(r.method);changeMode(r.mode);if(r.method==='offset'&&!r.inputs.h3d){showError('This saved record uses the previous midpoint-only model. H2 formerly meant the near-to-far difference. Re-enter H2 and H3 as circle readings from adjacent zero to recalculate.');}else calculate();window.scrollTo({top:0,behavior:'smooth'});}],['Delete',()=>{if(confirm('Delete this browser record?')){records.splice(i,1);storeRecords();renderRecords();}}]]){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=label;b.addEventListener('click',fn);row.append(b);}
+ records.forEach((r,i)=>{const row=document.createElement('div');row.className='record';const col=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small');strong.textContent=(r.inputs.projectName||'Untitled')+' · '+(r.inputs.near||'—')+'–'+(r.inputs.far||'—');small.textContent=(selectedWire(r.inputs)?selectedWire(r.inputs)+' · ':'')+(r.sample?'Test · ':'')+(r.method==='tangent'?'Tangent':'Offset')+' · '+(r.method==='offset'&&Number.isFinite(r.p.localSag)?fmt(r.p.localSag,3)+' ft at H3':fmt(r.S,3)+' ft midspan')+' · '+(r.mode==='check'?'Check':'Sag')+(r.photoRecordId?' · Transit photos':'');col.append(strong,small);
+ for(const [label,fn] of [['Load',async()=>{let photos=[];const start=result;const inputsBefore=JSON.stringify(projectState());
+ try{photos=await window.TransitPhotoEvidence.load(r.photoRecordId);}catch(e){photos=null;}
+ if(start!==result||inputsBefore!==JSON.stringify(projectState()))return;
+ window.TransitPhotoEvidence?.restore(photos);restoreFields(r.inputs);setSample(r.sample);changeMethod(r.method);changeMode(r.mode);if(r.method==='offset'&&!r.inputs.h3d){showError('This saved record uses the previous midpoint-only model. H2 formerly meant the near-to-far difference. Re-enter H2 and H3 as circle readings from adjacent zero to recalculate.');}else calculate();if(photos===null||(r.photoRecordId&&!photos.length))showError('Saved transit photos could not be loaded from this browser.');
+ window.scrollTo({top:0,behavior:'smooth'});}],['Delete',()=>{if(confirm('Delete this browser record?')){
+ const removed=records.splice(i,1)[0];if(!storeRecords()){records.splice(i,0,removed);return;}window.TransitPhotoEvidence?.remove(removed.photoRecordId).catch(()=>{});renderRecords();}}]]){const b=document.createElement('button');b.type='button';b.className='secondary';b.textContent=label;b.addEventListener('click',fn);row.append(b);}
  row.prepend(col);$('records').append(row);});
 }
 function download(content,name,type){const url=URL.createObjectURL(new Blob([content],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),3000);}
@@ -642,8 +684,22 @@ $('form').addEventListener('change',e=>{
 $('method').addEventListener('click',e=>{const m=e.target.dataset.method;if(m&&m!==method)changeMethod(m);});
 $('mode').addEventListener('click',e=>{const m=e.target.dataset.mode;if(m&&m!==mode)changeMode(m);});
 $('saveJob').addEventListener('click',saveJob);$('loadJob').addEventListener('click',loadJob);$('newSpan').addEventListener('click',newSpan);
-$('reset').addEventListener('click',()=>{for(const id of fields){const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}updateCatalog(false);refreshJobs();rememberJob('');setSample(false);invalidate();});
-$('save').addEventListener('click',()=>{if(!result)return;const {g,...rest}=result;records.unshift({...rest,g:{...g,beta:undefined}});if(storeRecords()){renderRecords();text('save','Saved');setTimeout(()=>text('save','Save record'),1400);}});
+$('reset').addEventListener('click',()=>{window.TransitPhotoEvidence?.clear();for(const id of fields){const el=$(id);if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';}updateCatalog(false);refreshJobs();rememberJob('');setSample(false);invalidate();});
+let savingRecord=false;
+$('save').addEventListener('click',async()=>{
+ if(!result||savingRecord)return;
+ savingRecord=true;const item=result;const {g,transitPhotos,...rest}=item;
+ const photoRecordId=transitPhotos?.length?('photo-'+Date.now()+'-'+Math.random().toString(36).slice(2)):null;
+ if(photoRecordId){
+  try{await window.TransitPhotoEvidence.save(photoRecordId,transitPhotos);}
+  catch(e){savingRecord=false;showError('This browser could not save the photos. Use Print / Save PDF to keep the report with its photos.');return;}
+ }
+ if(item!==result){savingRecord=false;window.TransitPhotoEvidence?.remove(photoRecordId).catch(()=>{});return;}
+ records.unshift({...rest,photoRecordId,g:{...g,beta:undefined}});
+ if(storeRecords()){renderRecords();text('save','Saved');setTimeout(()=>text('save','Save record'),1400);}
+ else{records.shift();window.TransitPhotoEvidence?.remove(photoRecordId).catch(()=>{});}
+ savingRecord=false;
+});
 const reportDisclosureIds=['validationDetails','reportInputs'];let previousPrintState=null;
 function openPrintDetails(){if(previousPrintState)return;previousPrintState=reportDisclosureIds.map(id=>$(id).open);for(const id of reportDisclosureIds)$(id).open=true;}
 function closePrintDetails(){if(!previousPrintState)return;reportDisclosureIds.forEach((id,n)=>$(id).open=previousPrintState[n]);previousPrintState=null;}
@@ -651,7 +707,7 @@ window.addEventListener('beforeprint',()=>{if(printableReport)openPrintDetails()
 window.addEventListener('afterprint',closePrintDetails);
 $('print').addEventListener('click',()=>{if(printableReport){openPrintDetails();window.print();}});
 $('csv').addEventListener('click',()=>{if(result)exportCSV([result]);});$('exportAll').addEventListener('click',()=>{if(records.length)exportCSV(records);});
-$('offline').addEventListener('click',async()=>{try{if(location.protocol==='file:')return alert('This is already an offline HTML file.');const r=await fetch(location.href,{cache:'no-store'});if(!r.ok)throw Error();const s=await r.text();if(!s.includes('Independent educational geometry engine'))throw Error();download(s,'Optical_Sag_Calculator_v0.21.html','text/html;charset=utf-8');}catch(e){alert('Offline copy could not be downloaded. Open the site while connected and try again.');}});
+$('offline').addEventListener('click',async()=>{try{if(location.protocol==='file:')return alert('This is already an offline HTML file.');const r=await fetch(location.href,{cache:'no-store'});if(!r.ok)throw Error();const s=await r.text();if(!s.includes('Independent educational geometry engine'))throw Error();download(s,'Optical_Sag_Calculator_v0.22-beta.1.html','text/html;charset=utf-8');}catch(e){alert('Offline copy could not be downloaded. Open the site while connected and try again.');}});
 try{const raw=localStorage.getItem(key);if(raw){const data=JSON.parse(raw);if(Array.isArray(data))records=data.filter(r=>r&&r.inputs&&r.p&&Array.isArray(r.warnings));}}catch(e){}
 updateCatalog(false);readJobs();changeMethod('tangent');changeMode('sag');
 const regression=E.runRegression(),passed=regression.filter(r=>r.pass).length,surveyTests=E.runSurveyRegression(),surveyPassed=surveyTests.filter(r=>r.pass).length,straightTests=E.runStraightRegression(),straightPassed=straightTests.filter(r=>r.pass).length,targetTests=E.runTargetRegression(),targetPassed=targetTests.filter(r=>r.pass).length;
@@ -664,6 +720,505 @@ try{renderRecords();}catch(e){
   text('records','Saved records could not be loaded. Calculations remain available.');
   console.error('Saved records:',e);
 }
+})();
+</script><input id="photoPicker" type="file" accept="image/*" capture="environment" hidden>
+<dialog id="photoSource" aria-labelledby="photoSourceTitle"><h2 id="photoSourceTitle">Transit photo</h2><p>Keep the full display in frame, with V on top and H below.</p><div class="photo-review-actions"><button type="button" id="photoCamera">Open Camera</button><button type="button" id="photoExisting" class="secondary">Choose Photo</button><button type="button" id="photoSourceCancel" class="secondary">Cancel</button></div></dialog>
+<dialog id="photoReview" aria-labelledby="photoTitle"><h2 id="photoTitle">Review photo reading</h2><p id="photoStatus" role="status"></p><img id="photoPreview" alt="Transit photo for checking the angle" hidden><strong id="photoValue"></strong><div id="photoDraft" hidden><div id="photoDraftFields"></div><p id="photoDraftNote" role="status"></p><label id="photoConfirmLabel"><input type="checkbox" id="photoConfirm"> I checked the angles I’m using against the photo.</label></div><div class="photo-review-actions"><button type="button" id="photoUse" hidden>Use readings</button><button type="button" id="photoRetry" class="secondary" hidden>Try another photo</button><button type="button" id="photoCancel" class="secondary">Cancel</button></div></dialog><script>/* Conservative recognizer for upright, two-line seven-segment DMS transit displays. */
+((root)=>{
+'use strict';
+const digits={'1111110':'0','0110000':'1','1101101':'2','1111001':'3','0110011':'4','1011011':'5','1011111':'6','1110000':'7','1111111':'8','1111011':'9'};
+const runs=(n,on)=>{const a=[];for(let i=0;i<n;){if(!on(i)){i++;continue;}let j=i+1;while(j<n&&on(j))j++;a.push([i,j]);i=j;}return a;};
+function read(rgba,w,h,o={}){
+ if(w<180||h<150)return null;
+ const gray=new Uint8Array(w*h), stride=w+1, integral=new Uint32Array(stride*(h+1));
+ for(let y=0;y<h;y++){let sum=0;for(let x=0;x<w;x++){const k=y*w+x,i=4*k;gray[k]=(77*rgba[i]+150*rgba[i+1]+29*rgba[i+2])>>8;sum+=gray[k];integral[(y+1)*stride+x+1]=integral[y*stride+x+1]+sum;}}
+ const diff=new Float32Array(w*h), rad=Math.max(9,Math.round(Math.min(w,h)*(o.rad||.033)));
+ for(let y=0;y<h;y++){const t=Math.max(0,y-rad),b=Math.min(h,y+rad+1);for(let x=0;x<w;x++){const l=Math.max(0,x-rad),r=Math.min(w,x+rad+1);diff[y*w+x]=(integral[b*stride+r]-integral[t*stride+r]-integral[b*stride+l]+integral[t*stride+l])/((r-l)*(b-t))-gray[y*w+x];}}
+ const votes=new Map();
+ for(const threshold of (o.th||[19,21,24])){
+  const mask=new Uint8Array(w*h);for(let k=0;k<mask.length;k++) mask[k]=diff[k]>threshold;
+  const bins=new Int32Array(h), left=Math.round(w*.42), right=Math.round(w*.87);
+  for(let y=0;y<h;y++)for(let x=left;x<right;x++)bins[y]+=mask[y*w+x];
+  const cut=w*(o.cut||.051);
+  const spans=runs(h,y=>bins[y]>cut||(y>1&&y+2<h&&bins[y-2]>cut&&bins[y+2]>cut)).filter(([a,b])=>b-a>h*(o.minBand||.064)&&b-a<h*.4);
+  for(let j=0;j+1<spans.length;j++){
+   const [a,b]=spans[j],[c,d]=spans[j+1],height=b-a;
+   if((d-c)/height<(o.minRatio||.73)||(d-c)/height>1.36||c-b<height*.12||c-b>height*1.45)continue;
+   const v=decode(mask,w,h,a,b,false,o), hor=decode(mask,w,h,c,d,true,o);
+   if(!v||!hor)continue;
+   const key=v.raw+'/'+hor.raw, old=votes.get(key);votes.set(key,{v,h:hor,n:(old?.n||0)+1});
+  }
+ }
+ if(votes.size!==1)return null;
+ const only=[...votes.values()][0];return only.n>=(o.minVotes||2)?{v:only.v,h:only.h}:null;
+}
+function decode(mask,w,h,from,to,horizontal,o){
+ const pad=Math.round((to-from)*.023), yt=Math.max(0,from-pad), hh=Math.min(h,to+pad)-yt, cols=new Uint16Array(w);
+ const at=(y,x)=>{const z=x-Math.round((y-hh/2)*(o.shear||.069));return z>=0&&z<w?mask[(yt+y)*w+z]:0;};
+ for(let y=0;y<hh;y++)for(let x=0;x<w;x++)cols[x]+=at(y,x);
+ const tall=(a,b)=>{let count=0;for(let y=0;y<hh;y++){for(let x=a;x<b;x++)if(at(y,x)){count++;break;}}return count/hh;};
+ const bands=runs(w,x=>cols[x]>hh*(o.col||.095)).filter(([a,b])=>a>w*(o.left||.32)&&a<w*(o.right||.882)&&b-a>hh*.045);
+ const groups=[];
+ for(const [x,y] of bands){
+   const last=groups.at(-1);
+   if(last&&x-last[1]<hh*(o.merge||.18)&&last[1]-last[0]<hh*(o.mergeWidth||.2)&&tall(...last)<(o.mergeTall||.66)&&y-last[0]<hh*(o.mergeTotal||.55)){last[1]=y;continue;}
+   groups.push([x,y]);
+ }
+ const kept=groups.filter(([x,y])=>tall(x,y)>(o.tall||.79)&&y-x>.055*hh&&y-x<(o.maxw||.60)*hh);
+ if(kept.length<5||kept.length>7)return null;
+ if(kept.some(([x,y],i)=>i&&x-kept[i-1][1]>(o.gap||.52)*hh))return null;
+ const zones=[[.28,.72,0,.22],[.65,1,.13,.44],[.65,1,.57,.87],[.27,.72,.8,1],[0,.35,.57,.87],[0,.35,.13,.44],[.29,.71,.39,.62]];
+ let result='';
+ for(const [x,y] of kept){
+   const ww=y-x;
+   if(ww/hh<(o.narrow||.16)){result+='1';continue;}
+   const code=zones.map(([l,r,t,b])=>{
+    let k=0,n=0;
+    for(let j=Math.floor(t*hh);j<Math.floor(b*hh);j++)for(let i=x+Math.floor(l*ww);i<x+Math.floor(r*ww);i++){k+=at(j,i);n++;}
+    const f=k/n;
+    return f>(t===.39?(o.middle||o.bar||.255):b-t>.28?(o.vert||.25):(o.bar||.255))?'1':'0';
+   }).join('');
+   if(!(code in digits))return null;
+   result+=digits[code];
+ }
+ const d=Number(result.slice(0,-4)),m=Number(result.slice(-4,-2)),s=Number(result.slice(-2)),angle=d+m/60+s/3600;
+ if(m>=60||s>=60||angle>=(horizontal||o.rawCircle?360:180)||(!horizontal&&!o.rawCircle&&angle<=0))return null;
+ return {d,m,s,raw:result,style:'lcd'};
+}
+function smoothLCD(rgba,w,h,sigma){
+ const base=new Float32Array(w*h), tmp=new Float32Array(w*h), out=new Uint8Array(w*h*4);
+ for(let q=0;q<base.length;q++)base[q]=(77*rgba[q*4]+150*rgba[q*4+1]+29*rgba[q*4+2])/256;
+ const radius=Math.ceil(sigma*2.5), kernel=Array.from({length:2*radius+1},(_,k)=>Math.exp(-((k-radius)**2)/(2*sigma*sigma)));
+ const divisor=kernel.reduce((a,b)=>a+b,0);
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  let total=0;for(let j=-radius;j<=radius;j++)total+=base[y*w+Math.max(0,Math.min(w-1,x+j))]*kernel[j+radius];
+  tmp[y*w+x]=total/divisor;
+ }
+ for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+  let total=0;for(let j=-radius;j<=radius;j++)total+=tmp[Math.max(0,Math.min(h-1,y+j))*w+x]*kernel[j+radius];
+  const q=(y*w+x)*4,b=Math.round(total/divisor);out[q]=out[q+1]=out[q+2]=b;out[q+3]=255;
+ }
+ return out;
+}
+function readFullWidth(rgba,w,h){
+ const hits=new Map();
+ for(const sigma of [2,3]){
+  const clean=smoothLCD(rgba,w,h,sigma);
+  for(const rad of [.023,.033]){
+   const pair=read(clean,w,h,{rad,cut:.048,bar:.25,left:.275,right:.94,tall:.66,col:.09,gap:.82,narrow:.24});
+   if(!pair||pair.v.raw.length!==7||pair.h.raw.length!==7) continue;
+   const key=pair.v.raw+'/'+pair.h.raw;hits.set(key,{pair,n:(hits.get(key)?.n||0)+1});
+   if(hits.size>1)return {conflict:true};
+  }
+ }
+ const best=[...hits.values()][0];return best?.n>=2?best.pair:null;
+}
+function readRobust(rgba,w,h){
+ const variants=[{}, {rad:.025}, {cut:.042,tall:.73,bar:.23}, {rad:.05,cut:.043}];
+ const choices=new Map();
+ for(const o of variants){
+   const pair=read(rgba,w,h,o);
+   if(pair){const key=pair.v.raw+'/'+pair.h.raw;choices.set(key,pair);if(choices.size>1)return {conflict:true};}
+ }
+ return choices.size===1?[...choices.values()][0]:null;
+}
+function readScreenPhoto(rgba,w,h){
+ // A photo of a lit screen can have weaker bars and slant either way.
+ // Require whole V/H agreement across smoothing passes, not a digit guess.
+ const profiles=[
+  {rad:.023,cut:.041,shear:-.12,left:.26,right:.81,tall:.61,col:.095,gap:.96,narrow:.24,merge:.15,mergeWidth:.2,mergeTall:.65,maxw:.78,minRatio:.6,minBand:.05,th:[16,17,18,19,20,21]},
+  {rad:.034,cut:.027,shear:.075,left:.30,right:.80,tall:.59,col:.08,gap:.95,narrow:.17,merge:.25,mergeWidth:.23,mergeTall:.66,mergeTotal:.7,maxw:.77,minRatio:.65,minBand:.05,th:[11,12,13,14,15,16],middle:.15}
+ ];
+ const hits=new Map();
+ for(const sigma of [2,3]){
+  const clean=smoothLCD(rgba,w,h,sigma), same=new Map();
+  for(const profile of profiles){
+   const pair=read(clean,w,h,profile);if(!pair)continue;
+   const key=pair.v.raw+'/'+pair.h.raw;same.set(key,pair);
+  }
+  for(const [key,pair] of same)hits.set(key,{pair,n:(hits.get(key)?.n||0)+1});
+  if(hits.size>1)return {conflict:true};
+ }
+ const best=[...hits.values()][0];return best?.n===2?best.pair:null;
+}
+function readDraft(rgba,w,h){
+ const clean=smoothLCD(rgba,w,h,2);
+ const profiles=[
+  {rad:.026,cut:.038,shear:.08,left:.25,right:.90,tall:.61,col:.09,gap:.93,narrow:.24,merge:.23,mergeWidth:.25,mergeTall:.66,mergeTotal:.73,maxw:.80,minRatio:.6,minBand:.045,middle:.18,th:[17,18,19,20,21,23]},
+  {rad:.023,cut:.041,shear:-.12,left:.26,right:.81,tall:.61,col:.095,gap:.96,narrow:.24,merge:.15,mergeWidth:.2,mergeTall:.65,maxw:.78,minRatio:.6,minBand:.05,th:[16,18,20]},
+  {rad:.034,cut:.027,shear:.075,left:.30,right:.80,tall:.59,col:.08,gap:.95,narrow:.17,merge:.25,mergeWidth:.23,mergeTall:.66,mergeTotal:.7,maxw:.77,minRatio:.65,minBand:.05,th:[11,13,15],middle:.15}
+ ];
+ const candidates=profiles.map(o=>read(clean,w,h,{...o,minVotes:1,rawCircle:true})).filter(Boolean);
+ if(!candidates.length)return null;
+ const match=key=>{
+  const fields={};
+  for(const name of ['d','m','s']){
+   const values=new Set(candidates.map(p=>p[key][name]));
+   fields[name]=values.size===1?[...values][0]:null;
+  }
+  return {...fields,style:'lcd'};
+ };
+ return {v:match('v'),h:match('h'),draft:true};
+}
+root.TransitLCD={read:readRobust,readFullWidth,readScreenPhoto,readDraft};
+if(typeof module==='object'&&module.exports)module.exports={read:readRobust,readFullWidth,readScreenPhoto,readDraft};
+})(typeof window==='object'?window:globalThis);
+</script><script>(() => {
+ 'use strict';
+ const by=id=>document.getElementById(id);
+ const names={v1:'V1 · near zenith',v2:'V2 · far zenith',h1:'H1 · near horizontal',h2:'H2 · far horizontal',h3:'H3 · conductor horizontal',ob:'Measured conductor zenith'};
+ const identity=['projectName','near','far','phase'];
+ let current=[], dbPromise;
+ const keepSrc=s=>typeof s==='string'&&s.length<450000&&/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(s);
+ const keysFor=(m,o)=>new Set(['v1','v2',...(m==='offset'?['h1','h2','h3']:[]),...(o==='check'?['ob']:[])]);
+ const label=x=>x.d+'° '+String(x.m).padStart(2,'0')+'′ '+String(x.s).padStart(2,'0')+'″';
+ const limits=(a,key)=>Boolean(a)&&[a.d,a.m,a.s].every(v=>Number.isFinite(v))&&key in names;
+ function clean(list){
+  if(!Array.isArray(list))return [];
+  return list.flatMap(p=>{
+   if(!p||!keepSrc(p.src)||!p.angles||typeof p.angles!=='object')return [];
+   const angles={};for(const k of Object.keys(names))if(limits(p.angles[k],k))angles[k]=p.angles[k];
+   return Object.keys(angles).length?[{src:p.src,angles,identity:p.identity&&typeof p.identity==='object'?p.identity:{}}]:[];
+  }).slice(0,6);
+ }
+ function remember(src,angles){
+  if(!keepSrc(src))return false;
+  const context=Object.fromEntries(identity.map(k=>[k,by(k)?.value?.trim()||'']));
+  const rec=clean([{src,angles,identity:context}])[0];if(!rec)return false;
+  for(const p of current)for(const key of Object.keys(rec.angles))delete p.angles[key];
+  current=clean([rec,...current]);
+  return true;
+ }
+ function snapshot(method,mode,inputs){
+  const visible=keysFor(method,mode), out=[];
+  for(const p of current){
+   if(identity.some(k=>p.identity[k]&&p.identity[k]!==String(inputs[k]??'').trim()))continue;
+   const angles={};
+   for(const [key,a] of Object.entries(p.angles)){
+    if(visible.has(key)&&['d','m','s'].every(c=>String(inputs[key+c]??'').trim()!==''&&Number(inputs[key+c])===a[c]))angles[key]={...a};
+   }
+   if(Object.keys(angles).length)out.push({src:p.src,angles,identity:{...p.identity}});
+  }
+  return clean(out).reverse();
+ }
+ function render(list){
+  const box=by('reportPhotos'), rows=by('reportPhotoRows');if(!box||!rows)return;
+  rows.replaceChildren();const safe=clean(list);box.hidden=!safe.length;
+  for(const p of safe){
+   const figure=document.createElement('figure'),img=document.createElement('img'),caption=document.createElement('figcaption');
+   figure.className='report-photo';img.alt='Transit display photo for confirmed angle inputs';img.src=p.src;
+   caption.textContent=Object.entries(p.angles).map(([k,a])=>names[k]+': '+label(a)).join('  ·  ');
+   figure.append(img,caption);rows.append(figure);
+  }
+ }
+ function openDB(){
+  if(!dbPromise) dbPromise=new Promise((resolve,reject)=>{
+   const q=indexedDB.open('field-sag-transit-photos',1);
+   q.onupgradeneeded=()=>{q.result.createObjectStore('photos');};
+   q.onsuccess=()=>{q.result.onversionchange=()=>{q.result.close();dbPromise=null;};resolve(q.result);};
+   q.onerror=q.onblocked=()=>reject(Error('Photo storage unavailable'));
+  }).catch(e=>{dbPromise=null;throw e;});
+  return dbPromise;
+ }
+ async function tx(mode,fn){
+  const db=await openDB();
+  return new Promise((resolve,reject)=>{
+   const tr=db.transaction('photos',mode),q=fn(tr.objectStore('photos'));let data;
+   q.onsuccess=()=>{data=q.result;};
+   tr.oncomplete=()=>resolve(data);
+   tr.onerror=tr.onabort=()=>reject(Error('Photo storage unavailable'));
+  });
+ }
+ const save=(id,list)=>tx('readwrite',s=>s.put(clean(list),id));
+ const load=async id=>id?clean(await tx('readonly',s=>s.get(id))):[];
+ const remove=id=>id?tx('readwrite',s=>s.delete(id)):Promise.resolve();
+ window.TransitPhotoEvidence={remember,snapshot,render,save,load,remove,restore:a=>{current=clean(a);},clear:()=>{current=[];render([]);}};
+})();
+</script><script>(() => {
+'use strict';
+const by = id => document.getElementById(id);
+const form = by('form'), picker = by('photoPicker'), review = by('photoReview'), source = by('photoSource'), retry = by('photoRetry');
+if (!form || !picker || !review) return;
+const photoLabels={v1:'Near vertical angle',v2:'Far vertical angle',ob:'Measured conductor zenith',h1:'H1 · Near horizontal angle',h2:'H2 · Far horizontal angle',h3:'H3 · Conductor horizontal sight'};
+const rows = {};
+const status = by('photoStatus'), value = by('photoValue'), preview = by('photoPreview'), use = by('photoUse');
+const draft=by('photoDraft'), confirmation=by('photoConfirm'), draftNote=by('photoDraftNote'), edits={};
+for(const [kind,label] of [['v','V'],['h','H']]){
+ const row=document.createElement('div');row.className='photo-draft-row';
+ const tag=document.createElement('b');tag.textContent=label;row.append(tag);
+ edits[kind]=['Degrees','Minutes','Seconds'].map((unit,i)=>{
+  const el=document.createElement('input');el.type='text';el.inputMode=i===2?'decimal':'numeric';el.placeholder=['°','′','″'][i];
+  el.autocomplete='off';el.setAttribute('aria-label',label+' draft '+unit);row.append(el);
+  el.addEventListener('input',()=>{confirmation.checked=false;updateDraft();});return el;
+ });
+ by('photoDraftFields').append(row);
+}
+confirmation.addEventListener('change',updateDraft);
+let revision = 0, nonce = 0, pending = null, active = null, photoURL = '', workerPromise, enginePromise;
+function valid(d,m,s,horizontal) {
+  if (![d,m,s].every(Number.isFinite) || !Number.isInteger(d) || !Number.isInteger(m) || d < 0 || m < 0 || m >= 60 || s < 0 || s >= 60) return false;
+  const a=d+m/60+s/3600;
+  return horizontal ? a>=0 && a<360 : a>0 && a<180;
+}
+function parse(text,horizontal) {
+  const normalized=String(text).normalize('NFKC').replace(/[º]/g,'°').replace(/[′’‘]/g,"'").replace(/[″“”]/g,'"');
+  const formats=[
+    ['dms',/(?<![\d.,+\-])([0-9]{1,3})[ \t]*°[ \t]*([0-9]{1,2})[ \t]*'[ \t]*([0-9]{1,2}(?:\.[0-9]{1,3})?)[ \t]*"(?![\d.])/g],
+    ['packed',/(?<![\d.,+\-])([0-9]{1,3})\.([0-9]{2})([0-9]{2})(?![\d.])/g]
+  ];
+  const found=new Map();
+  const lines=normalized.split(/\r?\n/);
+  for(const line of lines){
+    for(const [style,re] of formats){
+      for(const m of line.matchAll(re)){
+        if(style==='packed' && normalized.includes('°')) continue; // don't mistake other decimal values for angles
+        const [d,min,s]=m.slice(1).map(Number);
+        if(!valid(d,min,s,horizontal)) continue;
+        const key=[d,min,s].join('/');
+        found.set(key,{d,m:min,s,style,raw:m[0]});
+      }
+    }
+  }
+  return found.size===1 ? [...found.values()][0] : null;
+}
+if(typeof module==='object' && module.exports) module.exports={parse,valid};
+function readEdit(kind){
+ const a=edits[kind].map(e=>e.value.trim());
+ const pat=/^\d{1,3}$/;
+ if(!pat.test(a[0])||!pat.test(a[1])||!/^\d{1,2}(?:[.,]\d{1,3})?$/.test(a[2]))return null;
+ const [d,m,s]=a.map(v=>Number(v.replace(',','.')));
+ return valid(d,m,s,kind==='h')?{d,m,s}:null;
+}
+function updateDraft(){
+ if(!active)return;
+ const {targets}=active;
+ const values={};const ignored=[];
+ for(const k of ['v','h']){
+  if(!targets?.[k])continue;
+  const reading=readEdit(k);
+  if(reading)values[targets[k]]=reading;
+  else ignored.push(k.toUpperCase());
+ }
+ const names=Object.keys(values);
+ active.reviewedValues=values;
+ use.disabled=!confirmation.checked||!names.length;
+ use.textContent=names.length===2?'Use readings':names.length===1?('Use '+(names[0].startsWith('h')?'H':'V')+' only'):'Use readings';
+ const rawV=Number(edits.v[0].value);
+ draftNote.textContent=ignored.includes('V')&&rawV>=180?
+   'V is outside the calculator’s 0°–180° zenith range. It won’t be copied or converted.':
+   ignored.length?ignored.join(' and ')+' is incomplete or invalid and won’t be copied.':'';
+}
+function showDraft(a,pair,single,soft){
+ const kind=a.key.startsWith('h')?'h':'v', other=kind==='h'?'v':'h', linked=paired(a.key);
+ a.targets={[kind]:a.key};if(linked)a.targets[other]=linked;
+ const candidates=pair||{[kind]:single};
+ for(const k of ['v','h']){
+  const x=candidates[k];
+  edits[k].forEach((e,i)=>{const v=x?.[['d','m','s'][i]];e.value=v==null?'':i>0?String(v).padStart(2,'0'):String(v);});
+ }
+ const full=x=>x&&['d','m','s'].every(k=>x[k]!=null);
+ value.textContent=pair?[full(pair.v)?'V  '+labelAngle(pair.v):'',full(pair.h)?'H  '+labelAngle(pair.h):''].filter(Boolean).join('   |   '):single?labelAngle(single):'';
+ status.textContent=soft?'Draft only. Compare with the photo and correct or fill the boxes before confirming.':
+  'Check each digit and the V/H labels against the photo. You can edit either reading before confirming.';
+ if(!linked)status.textContent+=' This mode only enters '+kind.toUpperCase()+'.';
+ draft.hidden=false;confirmation.checked=false;use.hidden=false;retry.hidden=!!(pair||single);updateDraft();
+}
+function loadEngine(){
+  if(!enginePromise) enginePromise=new Promise((resolve,reject)=>{
+    const tag=document.createElement('script'); tag.src='https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/tesseract.min.js';tag.crossOrigin='anonymous';
+    tag.onload=()=>window.Tesseract?resolve(window.Tesseract):reject(Error('OCR unavailable'));
+    tag.onerror=()=>reject(Error('OCR asset unavailable'));document.head.append(tag);
+  }).catch(e=>{enginePromise=null;throw e});
+  return enginePromise;
+}
+function parseLabeled(text){
+  const pair={};
+  for(const line of String(text).split(/\r?\n/)){
+    const m=line.match(/^\s*(V|ZA|H(?:R|L)?)\s*[:=]?\s*(?=\d)(.*)$/i);
+    if(!m)continue;
+    const key=/^H/i.test(m[1])?'h':'v';
+    const candidate=parse(m[2],key==='h');
+    if(!candidate || (pair[key] && pair[key].raw!==candidate.raw))return null;
+    pair[key]=candidate;
+  }
+  return pair.v&&pair.h?pair:null;
+}
+function parseDisplayRows(text,raw=false){
+  // An upright V-over-H instrument may put labels on separate OCR lines.
+  // Require exactly two explicit degree readings; dates/decimal numbers cannot qualify.
+  const canonical=String(text).replace(/[º]/g,'°').replace(/[′’‘]/g,"'");
+  const re=/(?<![\d.,+\-])(\d{1,3})\s*°\s*(\d{2})(?:\s*['°]\s*|[ \t]+)(\d{2})(?:[.,](\d{1,3}))?(?![\d.])/g;
+  const rows=[...canonical.matchAll(re)];
+  if(rows.length!==2 || rows[0].index===rows[1].index)return null;
+  const make=(match,h)=>{const d=+match[1],m=+match[2],s=+(match[3]+(match[4]?'.'+match[4]:''));return valid(d,m,s,h||raw)?{d,m,s,raw:match[0],style:'ordered'}:null;};
+  const v=make(rows[0],false),h=make(rows[1],true);
+  return v&&h?{v,h}:null;
+}
+function paired(key){
+  const linked={v1:'h1',h1:'v1',v2:'h2',h2:'v2',h3:'ob',ob:'h3'}[key];
+  return linked&&rows[linked]?.group.getClientRects().length ? linked : null;
+}
+const labelAngle=x=>x.d+'° '+String(x.m).padStart(2,'0')+'′ '+(x.s<10?'0':'')+x.s+'″';
+function worker(){
+  if(!workerPromise) workerPromise=loadEngine().then(t=>{
+    return t.createWorker('eng',1,{workerBlobURL:true,workerPath:'https://cdn.jsdelivr.net/npm/tesseract.js@6.0.1/dist/worker.min.js',corePath:'https://cdn.jsdelivr.net/npm/tesseract.js-core@6.0.0/tesseract-core-lstm.wasm.js',langPath:'https://cdn.jsdelivr.net/npm/@tesseract.js-data/eng@1.0.0/4.0.0_best_int',cacheMethod:'none'});
+  }).catch(e=>{workerPromise=null;throw e});
+  return workerPromise;
+}
+function loadBitmap(url){
+  return new Promise((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=()=>reject(Error('Unreadable image'));img.src=url});
+}
+function scale(img){
+  const f=Math.min(1,1800/Math.max(img.naturalWidth,img.naturalHeight));const c=document.createElement('canvas');
+  c.width=Math.max(1,Math.round(f*img.naturalWidth));c.height=Math.max(1,Math.round(f*img.naturalHeight));
+  const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(img,0,0,c.width,c.height);return c;
+}
+function cropForLCD(c,[l,t,r,b]){
+  const w=Math.round((r-l)*c.width),h=Math.round((b-t)*c.height), out=document.createElement('canvas');
+  const factor=Math.max(1,Math.min(2,700/w));
+  out.width=Math.round(w*factor);out.height=Math.round(h*factor);
+  out.getContext('2d').drawImage(c,Math.round(l*c.width),Math.round(t*c.height),w,h,0,0,out.width,out.height);
+  return out;
+}
+async function readLCD(c,stillCurrent){
+  const read=image=>{const p=image.getContext('2d').getImageData(0,0,image.width,image.height);return window.TransitLCD?.read(p.data,image.width,image.height);};
+  const whole=read(c);if(whole||!stillCurrent())return whole;
+  // Wide photos may have bezel/control buttons in the detector's search region.
+  // Only offer a cropped-read candidate if two distinct windows agree.
+  const windows=[[.02,.24,.85,.80],[.03,.35,.83,.77],[0,.30,.82,.80],
+    [.13,.31,.98,.87],[.11,.16,.91,.74],[.01,.15,.84,.72]];
+  const found=new Map();
+  for(const bounds of windows){
+    await new Promise(r=>setTimeout(r,0));
+    if(!stillCurrent())return null;
+    const pair=read(cropForLCD(c,bounds));
+    if(!pair||pair.conflict)continue;
+    const key=pair.v.raw+'/'+pair.h.raw, old=found.get(key);
+    found.set(key,{pair,n:(old?.n||0)+1});
+    if(found.size>1)return {conflict:true};
+  }
+  const best=[...found.values()][0];
+  if(best?.n>=2)return best.pair;
+  if(!stillCurrent())return null;
+  const pix=c.getContext('2d').getImageData(0,0,c.width,c.height);
+  const full=window.TransitLCD?.readFullWidth(pix.data,c.width,c.height);
+  if(full||!stillCurrent())return full;
+  await new Promise(r=>setTimeout(r,0));
+  return stillCurrent()?window.TransitLCD?.readScreenPhoto(pix.data,c.width,c.height):null;
+}
+let queue=Promise.resolve();
+function recognize(c,mode='11'){
+  const task=queue.catch(()=>{}).then(async()=>{
+    const w=await worker();
+    await w.setParameters({tessedit_pageseg_mode:mode});
+    return (await w.recognize(c)).data;
+  });
+  queue=task;return task;
+}
+function live(a){return active===a&&nonce===a.ticket&&revision===a.revision&&review.open&&rows[a.key].group.getClientRects().length>0;}
+function release(){
+  active=null;nonce++;picker.value='';preview.removeAttribute('src');preview.hidden=true;
+  if(photoURL)URL.revokeObjectURL(photoURL);photoURL='';
+}
+for (const evt of ['input','change','reset']) form.addEventListener(evt,()=>{revision++;},true);
+form.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('.angle-photo'))revision++;},true);
+for (const [key,label] of Object.entries(photoLabels)){
+  const inputs=['d','m','s'].map(s=>by(key+s));
+  if(inputs.some(v=>!v)) continue;
+  const group=inputs[0].closest('.angle'), grid=group.querySelector('.dms');
+  group.classList.add('photo-angle');
+  const btn=document.createElement('button');
+  btn.type='button';btn.className='angle-photo';btn.setAttribute('aria-label','Take Photo for '+label);
+  btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h4l2-2h4l2 2h4a2 2 0 0 1 2 2v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span>Take Photo</span>';
+  for(const [i,p] of ['Deg','Min','Sec'].entries())inputs[i].placeholder=p;
+  grid.append(btn);rows[key]={inputs,group,btn};
+  btn.addEventListener('click',()=>{
+    pending={key,revision,ticket:++nonce};picker.value='';
+    by('photoSourceTitle').textContent='Photo · '+label;source.showModal();
+  });
+}
+function selectSource(camera){
+  if(!pending)return;
+  if(camera)picker.setAttribute('capture','environment');
+  else picker.removeAttribute('capture');
+  source.close();picker.click();
+}
+by('photoCamera').addEventListener('click',()=>selectSource(true));
+by('photoExisting').addEventListener('click',()=>selectSource(false));
+by('photoSourceCancel').addEventListener('click',()=>{pending=null;source.close();});
+source.addEventListener('cancel',()=>{pending=null;});
+retry.addEventListener('click',()=>{
+  const key=active?.key;if(!key)return;
+  review.close();
+  review.addEventListener('close',()=>rows[key].btn.click(),{once:true});
+});
+function timeLimit(p,ms){
+ return new Promise((resolve,reject)=>{
+  const timer=setTimeout(()=>reject(Error('Photo reader timed out')),ms);
+  p.then(x=>{clearTimeout(timer);resolve(x)},e=>{clearTimeout(timer);reject(e)});
+ });
+}
+picker.addEventListener('cancel',()=>{pending=null;picker.value='';});
+picker.addEventListener('change',async()=>{
+  const file=picker.files?.[0];const a=pending;pending=null;
+  if(!a||!file||a.ticket!==nonce||a.revision!==revision) return;
+  active=a;by('photoTitle').textContent=photoLabels[a.key];value.textContent='';use.hidden=true;retry.hidden=true;draft.hidden=true;confirmation.checked=false;
+  status.textContent='Reading photo on this device…';preview.hidden=true;
+  review.showModal();
+  try{
+    photoURL=URL.createObjectURL(file);let img;
+    try{img=await timeLimit(loadBitmap(photoURL),8000);}catch{if(live(a)){status.textContent='This browser could not open that image. Try a JPEG or PNG from Photos, or type the angles manually.';retry.hidden=false;}return;}
+    if(!live(a))return;
+    preview.src=photoURL;preview.hidden=false;
+    a.image=img;const c=scale(img);
+    const linked=paired(a.key);
+    let pair=await readLCD(c,()=>live(a)), single=null, soft=false;
+    if(!live(a))return;
+    if(pair?.conflict){pair=null;soft=true;}
+    if(!pair){
+      const pix=c.getContext('2d').getImageData(0,0,c.width,c.height);
+      pair=window.TransitLCD?.readDraft(pix.data,c.width,c.height);
+      soft=!!pair||soft;
+    }
+    if(!pair){
+      for(const mode of ['6','11']){
+        let result;
+        try{result=await timeLimit(recognize(c,mode),9000);}catch{break;}
+        if(!live(a))return;
+        if(Number.isFinite(result.confidence)){
+          pair=parseLabeled(result.text)||parseDisplayRows(result.text,true);
+          if(pair){soft=true;break;}
+          const k=a.key.startsWith('h');const guess=parse(result.text,k);
+          if(guess)single=guess;
+        }
+      }
+    }
+    if(live(a))showDraft(a,pair,single,soft||!pair);
+
+  }catch(e){
+    if(live(a)){status.textContent='The photo opened, but the reader did not finish. Try again or type the angles manually.';retry.hidden=false;}
+  }
+});
+by('photoCancel').addEventListener('click',()=>review.close());
+review.addEventListener('close',release);
+use.addEventListener('click',()=>{
+  const a=active;
+  if(!a||!live(a)||!confirmation.checked)return;
+  updateDraft();
+  const values=a.reviewedValues;
+  if(!values||!Object.keys(values).length || use.disabled)return;
+  const row=rows[a.key];
+  const image=a.image, c=document.createElement('canvas'), factor=Math.min(1,1200/Math.max(image.naturalWidth,image.naturalHeight));
+  c.width=Math.max(1,Math.round(image.naturalWidth*factor));c.height=Math.max(1,Math.round(image.naturalHeight*factor));
+  const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(image,0,0,c.width,c.height);
+  let photo=c.toDataURL('image/jpeg',.84);
+  if(photo.length>=450000)photo=c.toDataURL('image/jpeg',.70);
+  if(!window.TransitPhotoEvidence.remember(photo,values)){status.textContent='Could not retain the image for the report. Try another photo or enter manually.';return;}
+  for(const [key,{d,m,s}] of Object.entries(values)) rows[key].inputs.forEach((el,i)=>{el.value=[d,m,s][i];});
+  row.inputs[0].dispatchEvent(new Event('input',{bubbles:true})); // normal invalidation; never runs Calculate
+  by('photoAfterStatus').textContent='Confirmed angles entered. Tap Calculate when ready.';
+  review.close();row.btn.focus();
+});
 })();
 </script></body></html>
 
