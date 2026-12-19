@@ -21,13 +21,15 @@
 #photoReview h2,#photoSource h2{margin:0 0 7px;font-size:19px}
 #photoReview p,#photoSource p{margin:8px 0;font-size:14px}
 #photoPreview{display:block;max-width:100%;max-height:31vh;margin:10px auto;object-fit:contain}
-#photoPreview[hidden],#photoUse[hidden],#photoRetry[hidden]{display:none}
+#photoPreview[hidden],#photoUse[hidden],#photoRetry[hidden],#photoUseWithout[hidden],#photoApplyStatus[hidden],.photo-applied[hidden]{display:none}
 #photoValue{display:block;font-variant-numeric:tabular-nums;font-size:25px;margin:8px 0}
 .photo-review-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .photo-review-actions button{min-height:44px}
-#photoAfterStatus{font-size:13px;margin:4px 0;color:#0f6668}
+#photoReview .photo-review-actions{position:sticky;bottom:-17px;z-index:1;background:#fff;padding:9px 0 5px;border-top:1px solid #d6e0e3}
+.photo-applied{font-size:13px;margin:5px 0 0;color:#0f6668}
+#photoApplyStatus{color:#992b24;font-weight:600}
 @media(max-width:365px){.photo-angle .dms{grid-template-columns:repeat(3,minmax(0,1fr)) 86px;gap:4px}.angle-photo{gap:3px;font-size:12px;padding:4px}.angle-photo svg{width:13px}}
-@media print{.angle-photo,.photo-guide,#photoReview,#photoSource,#photoAfterStatus{display:none!important}}
+@media print{.angle-photo,.photo-guide,#photoReview,#photoSource,.photo-applied{display:none!important}}
 
 #photoDraft[hidden]{display:none}
 .photo-draft-row{display:grid;grid-template-columns:34px repeat(3,minmax(0,1fr));gap:6px;align-items:center;margin:8px 0}
@@ -46,7 +48,7 @@
 @media print{#reportPhotoTitle{break-after:avoid}.report-photo img{max-height:95mm;max-width:100%}.report-photo figcaption{color:#111}}
 </style></head>
 <body>
-<header class="top"><div class="brand"><div class="mark"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M8 6v30M34 6v30M3 12h10m16 0h10M8 13q13 23 26 0" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></div><div><div class="brand-title">FIELD SAG <span>CALCULATOR</span></div></div></div><span class="build">VALIDATION BUILD / v0.22-beta.1</span></header>
+<header class="top"><div class="brand"><div class="mark"><svg viewBox="0 0 42 42" aria-hidden="true"><path d="M8 6v30M34 6v30M3 12h10m16 0h10M8 13q13 23 26 0" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round"/></svg></div><div><div class="brand-title">FIELD SAG <span>CALCULATOR</span></div></div></div><span class="build">VALIDATION BUILD / v0.22-beta.2</span></header>
 <main>
 <div class="intro"><div><h1>Optical sag calculator</h1></div><div class="top-actions"><button type="button" id="offline" class="secondary">Save offline copy</button><button type="button" id="reset" class="secondary">Clear inputs</button></div></div>
 <div id="runtimeNotice" class="alert" role="status"><strong>Calculator has not started.</strong> If this notice stays visible, JavaScript is blocked or startup failed. Open the saved HTML in a full browser, not the Files or chat preview. On a computer, use Chrome, Edge or Safari.</div><div class="alert"><strong>Development &amp; validation only.</strong> Not approved for construction or conductor adjustment. Verify sag convention, survey measurements, model and results against approved project engineering and independently checked examples before operational use. No engineering sag schedules are generated.</div>
@@ -63,7 +65,7 @@
 <div class="schedule"><div class="schedule-head"><span></span><span>Temperature (°F)</span><span>Midspan sag (ft)</span></div><div class="schedule-row"><label for="t0">Lower</label><input id="t0" aria-label="Lower temperature" type="number" step="any" placeholder="°F"><input id="s0" aria-label="Lower temperature sag" type="number" step="any" placeholder="ft"></div><div class="schedule-row"><label for="t1">Upper</label><input id="t1" aria-label="Upper temperature" type="number" step="any" placeholder="°F"><input id="s1" aria-label="Upper temperature sag" type="number" step="any" placeholder="ft"></div></div>
 <div class="field actual-temp"><label for="temp">Actual conductor temperature</label><div class="unit"><input id="temp" type="number" step="any" placeholder="Measured temperature"><span>°F</span></div></div>
 <div class="miniresult"><span>Issued chart midspan sag (input basis)</span><strong id="interpolated">—</strong></div></section>
-<section class="panel"><div class="panel-title"><span class="section-no">03</span><div><h2>Transit measurements</h2></div></div><p class="photo-guide">Take a photo to draft angle inputs, then check them before calculating. Confirmed photos appear on the report and are stored in this browser when you save the span.</p><div id="photoAfterStatus" aria-live="polite"></div>
+<section class="panel"><div class="panel-title"><span class="section-no">03</span><div><h2>Transit measurements</h2></div></div><p class="photo-guide">Take a photo to draft angle inputs, then check them before calculating. Confirmed photos appear on the report and are stored in this browser when you save the span.</p>
 <div id="tangentInputs"><div class="field"><label for="distance">Transit to near attachment · horizontal distance</label><div class="unit"><input id="distance" type="number" step="any" min="0" placeholder="0.00"><span>ft</span></div></div></div>
 <div id="offsetInputs" hidden><div class="formgrid"><div class="field"><label for="adjacent">Adjacent span length</label><div class="unit"><input id="adjacent" type="number" step="any" min="0" placeholder="0.00"><span>ft</span></div></div><div class="field"><label for="direction">Horizontal sight direction</label><select id="direction"><option value="Clockwise">Left to right</option><option value="Counterclockwise">Right to left</option></select></div><div class="field span2"><label for="stationSide">Transit position relative to sag span</label><select id="stationSide"><option value="">Not specified</option><option value="adjacent">Adjacent-span side</option><option value="sag">Sag-span side</option></select></div><div class="field span2"><label for="alignment">Adjacent and sag-span wire attachment alignment</label><select id="alignment"><option value="">Not confirmed</option><option value="straight">Straight / collinear in plan, confirmed</option><option value="notstraight">Line angle or non-collinear attachment points</option></select><p class="helper">Confirm that the horizontal span lengths and H readings represent the same aligned wire attachment positions. For a line angle, use independent attachment ranges below.</p></div></div><details class="report-disclosure"><summary>Independent attachment ranges (resolve geometry conflict)</summary><p class="helper">Optional alternate geometry. Enter both independently surveyed horizontal distances from the transit to the actual near and far conductor attachment points, plus the project engineer’s permitted span closure error. Do not enter calculated reference ranges as measurements. Use H1/V1 and H2/V2 for the very same attachment points that were ranged (not the pole center if different). H3 is the conductor sight. The adjacent sight is then a circle reference only; the adjacent span need not be collinear.</p><div class="formgrid"><div class="field"><label for="rangeNear">Measured horizontal range · near (ft)</label><input id="rangeNear" type="number" min="0" step="any"></div><div class="field"><label for="rangeFar">Measured horizontal range · far (ft)</label><input id="rangeFar" type="number" min="0" step="any"></div><div class="field span2"><label for="closureTolerance">Engineer-specified span closure tolerance (ft)</label><input id="closureTolerance" type="number" min="0" step="any"></div></div></details><p class="helper">Zero on the adjacent pole center. H1 near pole, H2 far pole, H3 conductor sighting share this zero. V1 near, V2 far, measured zenith at conductor.</p><div class="angle-grid" id="horizontalAngles"><div class="angle"><label for="h1d">H1 · Near pole center (adjacent zero)</label><div class="dms"><div class="unit"><input id="h1d" type="number" step="1" min="0" aria-label="H1 · Near pole center (adjacent zero) Degrees" placeholder="Degrees"><span>°</span></div><div class="unit"><input id="h1m" type="number" step="1" min="0" aria-label="H1 · Near pole center (adjacent zero) Minutes" placeholder="Minutes"><span>′</span></div><div class="unit"><input id="h1s" type="number" step="any" min="0" aria-label="H1 · Near pole center (adjacent zero) Seconds" placeholder="Seconds"><span>″</span></div></div></div><div class="angle"><label for="h2d">H2 · Far pole center (adjacent zero)</label><div class="dms"><div class="unit"><input id="h2d" type="number" step="1" min="0" aria-label="H2 · Far pole center (adjacent zero) Degrees" placeholder="Degrees"><span>°</span></div><div class="unit"><input id="h2m" type="number" step="1" min="0" aria-label="H2 · Far pole center (adjacent zero) Minutes" placeholder="Minutes"><span>′</span></div><div class="unit"><input id="h2s" type="number" step="any" min="0" aria-label="H2 · Far pole center (adjacent zero) Seconds" placeholder="Seconds"><span>″</span></div></div></div></div></div>
 <div class="angle-grid" id="verticalAngles"><div class="angle"><label for="v1d">V1 · Near vertical angle (zenith)</label><div class="dms"><div class="unit"><input id="v1d" type="number" step="1" min="0" aria-label="V1 · Near vertical angle (zenith) Degrees" placeholder="Degrees"><span>°</span></div><div class="unit"><input id="v1m" type="number" step="1" min="0" aria-label="V1 · Near vertical angle (zenith) Minutes" placeholder="Minutes"><span>′</span></div><div class="unit"><input id="v1s" type="number" step="any" min="0" aria-label="V1 · Near vertical angle (zenith) Seconds" placeholder="Seconds"><span>″</span></div></div></div><div class="angle"><label for="v2d">V2 · Far vertical angle (zenith)</label><div class="dms"><div class="unit"><input id="v2d" type="number" step="1" min="0" aria-label="V2 · Far vertical angle (zenith) Degrees" placeholder="Degrees"><span>°</span></div><div class="unit"><input id="v2m" type="number" step="1" min="0" aria-label="V2 · Far vertical angle (zenith) Minutes" placeholder="Minutes"><span>′</span></div><div class="unit"><input id="v2s" type="number" step="any" min="0" aria-label="V2 · Far vertical angle (zenith) Seconds" placeholder="Seconds"><span>″</span></div></div></div></div>
@@ -96,7 +98,7 @@
 <details class="panel model"><summary>Model &amp; validation notes</summary><p><strong>Conductor identification catalog:</strong> Southwire <a href="https://www.southwire.com/wire-cable/bare-aluminum-overhead-transmission-distribution/acsr/p/SPEC80100" target="_blank" rel="noopener">ACSR SPEC 80100</a> (181), <a href="https://www.southwire.com/wire-cable/bare-aluminum-overhead-transmission-distribution/acss/p/SPEC80110" target="_blank" rel="noopener">ACSS SPEC 80110</a> (103) and <a href="https://assets.southwire.com/adaptivemedia/rendition?clid=SAPDAM&amp;id=23c02019153e088df8739a9ffe10ed478b178d8c&amp;prid=origin" target="_blank" rel="noopener">VR2 technical catalog</a> plus <a href="https://www.southwire.com/wire-cable/bare-aluminum-overhead-transmission-distribution/vr2-acsr-vibration-resistant/p/ALBARE12" target="_blank" rel="noopener">VR2 ACSR product list</a> (86 total twisted-pair options).  T2 sizes refer to one subconductor. The catalog is for identification, not a stock guarantee or engineering input. Other variants and custom products should be entered manually; verify codeword and construction against project documentation.</p><p>Full-precision parabolic chord-to-midpoint sag is the primary model for both tangent and offset, with an exact catenary target comparison where available. The reference comparison selects the larger near-range root. If that root conflicts with the adjacent observation or the reported transit position, the app withholds the target and normal sag result and shows diagnostic measured-sag comparisons only. Matching a reference report does not validate an inconsistent survey.</p><p>Imperial units, initial sag and zero creep are fixed. Offset selected-point convention, linear interpolation and comparison with project-specific field outputs require independent validation. No conductor weight is needed because sag is given. Assumes still-air vertical sag, straight alignment, correctly identified attachment points and calibrated instrument. Does not account for refraction, wind, clamping offsets or construction tolerance.</p><p>Reference: IEEE Std 524-2003, §10.5.1 and §10.5.11.1 (catenary/parabolic geometry and transit observation; middle-third tangent guidance). This prototype is not an implementation certified to that standard.</p><p><strong>Controlled offset test:</strong> the two 1,000 ft spans have equal attachment elevations and a known transit position 250 ft toward the adjacent pole, 2,000 ft laterally off line. Rounded angle inputs reconstruct the selected midpoint (50.0%) and 87°57′44″ zenith. A separate reference calculator returned 52.9% and 87°55′30″, consistent with the alternate two-ray root. That result fails the full straight-line geometry for this setup; it does not establish accuracy or inaccuracy outside this controlled test.</p><p id="regressionSummary">Reference cases not run yet.</p><div id="regressionResults"></div></details>
 </aside>
 </div>
-<footer>FIELD SAG CALCULATOR · v0.22-beta.1 / Independent validation prototype <span>Engineer-provided inputs · Local browser records</span></footer>
+<footer>FIELD SAG CALCULATOR · v0.22-beta.2 / Independent validation prototype <span>Engineer-provided inputs · Local browser records</span></footer>
 </main><script>
 /* Startup diagnostics must run before either application script. */
 (function(){
@@ -437,7 +439,7 @@ function prepareReport(review,message){
  const rows=$('reportInputRows');rows.textContent='';
  const add=(label,value)=>{const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=label;td.textContent=value||'Not entered';tr.append(th,td);rows.append(tr);};
  const dms=id=>i[id+'d']+'° '+i[id+'m']+'′ '+i[id+'s']+'″';
- add('Calculation build / model','v0.22-beta.1 / parabolic sag');
+ add('Calculation build / model','v0.22-beta.2 / parabolic sag');
  add('Report created',new Date().toISOString().replace('T',' ').replace(/\.\d+Z$/,' UTC'));
  add('Method / mode',methodName+' / '+(mode==='check'?'Check Cable Sag':'Sag Cable'));if(isExample)add('Data source','Built-in sample input');
  add('Project / line',i.projectName);add('Near / far structure',(i.near||'—')+' / '+(i.far||'—'));
@@ -707,7 +709,7 @@ window.addEventListener('beforeprint',()=>{if(printableReport)openPrintDetails()
 window.addEventListener('afterprint',closePrintDetails);
 $('print').addEventListener('click',()=>{if(printableReport){openPrintDetails();window.print();}});
 $('csv').addEventListener('click',()=>{if(result)exportCSV([result]);});$('exportAll').addEventListener('click',()=>{if(records.length)exportCSV(records);});
-$('offline').addEventListener('click',async()=>{try{if(location.protocol==='file:')return alert('This is already an offline HTML file.');const r=await fetch(location.href,{cache:'no-store'});if(!r.ok)throw Error();const s=await r.text();if(!s.includes('Independent educational geometry engine'))throw Error();download(s,'Optical_Sag_Calculator_v0.22-beta.1.html','text/html;charset=utf-8');}catch(e){alert('Offline copy could not be downloaded. Open the site while connected and try again.');}});
+$('offline').addEventListener('click',async()=>{try{if(location.protocol==='file:')return alert('This is already an offline HTML file.');const r=await fetch(location.href,{cache:'no-store'});if(!r.ok)throw Error();const s=await r.text();if(!s.includes('Independent educational geometry engine'))throw Error();download(s,'Optical_Sag_Calculator_v0.22-beta.2.html','text/html;charset=utf-8');}catch(e){alert('Offline copy could not be downloaded. Open the site while connected and try again.');}});
 try{const raw=localStorage.getItem(key);if(raw){const data=JSON.parse(raw);if(Array.isArray(data))records=data.filter(r=>r&&r.inputs&&r.p&&Array.isArray(r.warnings));}}catch(e){}
 updateCatalog(false);readJobs();changeMethod('tangent');changeMode('sag');
 const regression=E.runRegression(),passed=regression.filter(r=>r.pass).length,surveyTests=E.runSurveyRegression(),surveyPassed=surveyTests.filter(r=>r.pass).length,straightTests=E.runStraightRegression(),straightPassed=straightTests.filter(r=>r.pass).length,targetTests=E.runTargetRegression(),targetPassed=targetTests.filter(r=>r.pass).length;
@@ -723,7 +725,7 @@ try{renderRecords();}catch(e){
 })();
 </script><input id="photoPicker" type="file" accept="image/*" capture="environment" hidden>
 <dialog id="photoSource" aria-labelledby="photoSourceTitle"><h2 id="photoSourceTitle">Transit photo</h2><p>Keep the full display in frame, with V on top and H below.</p><div class="photo-review-actions"><button type="button" id="photoCamera">Open Camera</button><button type="button" id="photoExisting" class="secondary">Choose Photo</button><button type="button" id="photoSourceCancel" class="secondary">Cancel</button></div></dialog>
-<dialog id="photoReview" aria-labelledby="photoTitle"><h2 id="photoTitle">Review photo reading</h2><p id="photoStatus" role="status"></p><img id="photoPreview" alt="Transit photo for checking the angle" hidden><strong id="photoValue"></strong><div id="photoDraft" hidden><div id="photoDraftFields"></div><p id="photoDraftNote" role="status"></p><label id="photoConfirmLabel"><input type="checkbox" id="photoConfirm"> I checked the angles I’m using against the photo.</label></div><div class="photo-review-actions"><button type="button" id="photoUse" hidden>Use readings</button><button type="button" id="photoRetry" class="secondary" hidden>Try another photo</button><button type="button" id="photoCancel" class="secondary">Cancel</button></div></dialog><script>/* Conservative recognizer for upright, two-line seven-segment DMS transit displays. */
+<dialog id="photoReview" aria-labelledby="photoTitle"><h2 id="photoTitle">Review photo reading</h2><p id="photoStatus" role="status"></p><img id="photoPreview" alt="Transit photo for checking the angle" hidden><strong id="photoValue"></strong><div id="photoDraft" hidden><div id="photoDraftFields"></div><p id="photoDraftNote" role="status"></p><label id="photoConfirmLabel"><input type="checkbox" id="photoConfirm"> I checked the angles I’m using against the photo.</label></div><p id="photoApplyStatus" role="alert" hidden></p><div class="photo-review-actions"><button type="button" id="photoUse" hidden>Use readings</button><button type="button" id="photoUseWithout" class="secondary" hidden>Use readings without photo</button><button type="button" id="photoRetry" class="secondary" hidden>Try another photo</button><button type="button" id="photoCancel" class="secondary">Cancel</button></div></dialog><script>/* Conservative recognizer for upright, two-line seven-segment DMS transit displays. */
 ((root)=>{
 'use strict';
 const digits={'1111110':'0','0110000':'1','1101101':'2','1111001':'3','0110011':'4','1011011':'5','1011111':'6','1110000':'7','1111111':'8','1111011':'9'};
@@ -885,9 +887,13 @@ if(typeof module==='object'&&module.exports)module.exports={read:readRobust,read
   if(!keepSrc(src))return false;
   const context=Object.fromEntries(identity.map(k=>[k,by(k)?.value?.trim()||'']));
   const rec=clean([{src,angles,identity:context}])[0];if(!rec)return false;
-  for(const p of current)for(const key of Object.keys(rec.angles))delete p.angles[key];
+  forget(Object.keys(rec.angles));
   current=clean([rec,...current]);
   return true;
+ }
+ function forget(keys){
+  for(const p of current)for(const key of keys)delete p.angles[key];
+  current=clean(current);
  }
  function snapshot(method,mode,inputs){
   const visible=keysFor(method,mode), out=[];
@@ -932,7 +938,7 @@ if(typeof module==='object'&&module.exports)module.exports={read:readRobust,read
  const save=(id,list)=>tx('readwrite',s=>s.put(clean(list),id));
  const load=async id=>id?clean(await tx('readonly',s=>s.get(id))):[];
  const remove=id=>id?tx('readwrite',s=>s.delete(id)):Promise.resolve();
- window.TransitPhotoEvidence={remember,snapshot,render,save,load,remove,restore:a=>{current=clean(a);},clear:()=>{current=[];render([]);}};
+ window.TransitPhotoEvidence={remember,forget,snapshot,render,save,load,remove,restore:a=>{current=clean(a);},clear:()=>{current=[];render([]);}};
 })();
 </script><script>(() => {
 'use strict';
@@ -943,17 +949,24 @@ const photoLabels={v1:'Near vertical angle',v2:'Far vertical angle',ob:'Measured
 const rows = {};
 const status = by('photoStatus'), value = by('photoValue'), preview = by('photoPreview'), use = by('photoUse');
 const draft=by('photoDraft'), confirmation=by('photoConfirm'), draftNote=by('photoDraftNote'), edits={};
+const applyStatus=by('photoApplyStatus'), useWithout=by('photoUseWithout');
+function applyMessage(message=''){
+ applyStatus.hidden=!message;applyStatus.textContent=message;
+}
+function resetApply(){
+ applyMessage();useWithout.hidden=true;
+}
 for(const [kind,label] of [['v','V'],['h','H']]){
  const row=document.createElement('div');row.className='photo-draft-row';
  const tag=document.createElement('b');tag.textContent=label;row.append(tag);
  edits[kind]=['Degrees','Minutes','Seconds'].map((unit,i)=>{
   const el=document.createElement('input');el.type='text';el.inputMode=i===2?'decimal':'numeric';el.placeholder=['°','′','″'][i];
   el.autocomplete='off';el.setAttribute('aria-label',label+' draft '+unit);row.append(el);
-  el.addEventListener('input',()=>{confirmation.checked=false;updateDraft();});return el;
+  el.addEventListener('input',()=>{confirmation.checked=false;resetApply();updateDraft();});return el;
  });
  by('photoDraftFields').append(row);
 }
-confirmation.addEventListener('change',updateDraft);
+confirmation.addEventListener('change',()=>{resetApply();updateDraft();});
 let revision = 0, nonce = 0, pending = null, active = null, photoURL = '', workerPromise, enginePromise;
 function valid(d,m,s,horizontal) {
   if (![d,m,s].every(Number.isFinite) || !Number.isInteger(d) || !Number.isInteger(m) || d < 0 || m < 0 || m >= 60 || s < 0 || s >= 60) return false;
@@ -1115,13 +1128,15 @@ function recognize(c,mode='11'){
   });
   queue=task;return task;
 }
-function live(a){return active===a&&nonce===a.ticket&&revision===a.revision&&review.open&&rows[a.key].group.getClientRects().length>0;}
+function live(a){return active===a&&nonce===a.ticket&&revision===a.revision&&review.open&&visible(a.key);}
+function visible(key){return !!rows[key]?.group.getClientRects().length;}
 function release(){
   active=null;nonce++;picker.value='';preview.removeAttribute('src');preview.hidden=true;
   if(photoURL)URL.revokeObjectURL(photoURL);photoURL='';
 }
-for (const evt of ['input','change','reset']) form.addEventListener(evt,()=>{revision++;},true);
-form.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('.angle-photo'))revision++;},true);
+function clearApplied(){for(const row of Object.values(rows)){row.applied.hidden=true;row.applied.textContent='';}}
+for (const evt of ['input','change','reset']) form.addEventListener(evt,()=>{revision++;clearApplied();},true);
+form.addEventListener('click',e=>{if(e.target.closest('button')&&!e.target.closest('.angle-photo')){revision++;clearApplied();}},true);
 for (const [key,label] of Object.entries(photoLabels)){
   const inputs=['d','m','s'].map(s=>by(key+s));
   if(inputs.some(v=>!v)) continue;
@@ -1131,7 +1146,8 @@ for (const [key,label] of Object.entries(photoLabels)){
   btn.type='button';btn.className='angle-photo';btn.setAttribute('aria-label','Take Photo for '+label);
   btn.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6h4l2-2h4l2 2h4a2 2 0 0 1 2 2v11a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V8a2 2 0 0 1 2-2Z"/><circle cx="12" cy="13" r="4"/></svg><span>Take Photo</span>';
   for(const [i,p] of ['Deg','Min','Sec'].entries())inputs[i].placeholder=p;
-  grid.append(btn);rows[key]={inputs,group,btn};
+  const applied=document.createElement('div');applied.className='photo-applied';applied.hidden=true;applied.setAttribute('role','status');
+  grid.append(btn);group.append(applied);rows[key]={inputs,group,btn,applied};
   btn.addEventListener('click',()=>{
     pending={key,revision,ticket:++nonce};picker.value='';
     by('photoSourceTitle').textContent='Photo · '+label;source.showModal();
@@ -1162,7 +1178,7 @@ picker.addEventListener('cancel',()=>{pending=null;picker.value='';});
 picker.addEventListener('change',async()=>{
   const file=picker.files?.[0];const a=pending;pending=null;
   if(!a||!file||a.ticket!==nonce||a.revision!==revision) return;
-  active=a;by('photoTitle').textContent=photoLabels[a.key];value.textContent='';use.hidden=true;retry.hidden=true;draft.hidden=true;confirmation.checked=false;
+  resetApply();active=a;by('photoTitle').textContent=photoLabels[a.key];value.textContent='';use.hidden=true;retry.hidden=true;draft.hidden=true;confirmation.checked=false;
   status.textContent='Reading photo on this device…';preview.hidden=true;
   review.showModal();
   try{
@@ -1170,7 +1186,7 @@ picker.addEventListener('change',async()=>{
     try{img=await timeLimit(loadBitmap(photoURL),8000);}catch{if(live(a)){status.textContent='This browser could not open that image. Try a JPEG or PNG from Photos, or type the angles manually.';retry.hidden=false;}return;}
     if(!live(a))return;
     preview.src=photoURL;preview.hidden=false;
-    a.image=img;const c=scale(img);
+    const c=scale(img);a.photoCanvas=c;
     const linked=paired(a.key);
     let pair=await readLCD(c,()=>live(a)), single=null, soft=false;
     if(!live(a))return;
@@ -1201,24 +1217,61 @@ picker.addEventListener('change',async()=>{
 });
 by('photoCancel').addEventListener('click',()=>review.close());
 review.addEventListener('close',release);
-use.addEventListener('click',()=>{
-  const a=active;
-  if(!a||!live(a)||!confirmation.checked)return;
-  updateDraft();
-  const values=a.reviewedValues;
-  if(!values||!Object.keys(values).length || use.disabled)return;
-  const row=rows[a.key];
-  const image=a.image, c=document.createElement('canvas'), factor=Math.min(1,1200/Math.max(image.naturalWidth,image.naturalHeight));
-  c.width=Math.max(1,Math.round(image.naturalWidth*factor));c.height=Math.max(1,Math.round(image.naturalHeight*factor));
-  const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,c.width,c.height);ctx.drawImage(image,0,0,c.width,c.height);
-  let photo=c.toDataURL('image/jpeg',.84);
-  if(photo.length>=450000)photo=c.toDataURL('image/jpeg',.70);
-  if(!window.TransitPhotoEvidence.remember(photo,values)){status.textContent='Could not retain the image for the report. Try another photo or enter manually.';return;}
-  for(const [key,{d,m,s}] of Object.entries(values)) rows[key].inputs.forEach((el,i)=>{el.value=[d,m,s][i];});
-  row.inputs[0].dispatchEvent(new Event('input',{bubbles:true})); // normal invalidation; never runs Calculate
-  by('photoAfterStatus').textContent='Confirmed angles entered. Tap Calculate when ready.';
-  review.close();row.btn.focus();
-});
+function reportJPEG(input){
+ const c=document.createElement('canvas');
+ try{
+  const size=Math.max(input.width,input.height);if(!size)return null;
+  for(const [max,qualities] of [[1200,[.84,.70]],[960,[.78,.62]],[720,[.72]],[480,[.65]]]){
+   const f=Math.min(1,max/size);
+   c.width=Math.max(1,Math.round(input.width*f));c.height=Math.max(1,Math.round(input.height*f));
+   const ctx=c.getContext('2d',{alpha:false});
+   if(!ctx)break;
+   ctx.drawImage(input,0,0,c.width,c.height);
+   for(const q of qualities){
+    const data=c.toDataURL('image/jpeg',q);
+    if(data.length<450000&&data.startsWith('data:image/jpeg;base64,'))return data;
+   }
+  }
+ }finally{c.width=1;c.height=1;}
+ return null;
+}
+function applyReadings(withPhoto){
+ const a=active;
+ if(!a||!live(a)){
+  applyMessage('The calculator inputs changed while this photo was open. Close this review and reopen the photo for the correct sight. Nothing was entered.');return;
+ }
+ updateDraft();
+ if(!confirmation.checked||use.disabled){
+  applyMessage('Check the angles against the photo and confirm at least one valid reading. Nothing was entered.');return;
+ }
+ const values=a.reviewedValues, keys=Object.keys(values), row=rows[a.key];
+ if(!keys.every(visible)){
+  applyMessage('An angle box is no longer available in this mode. Reopen the photo for the correct sight. Nothing was entered.');return;
+ }
+ const evidence=window.TransitPhotoEvidence;
+ if(withPhoto){
+  let attached=false;
+  try{
+   const photo=reportJPEG(a.photoCanvas);
+   attached=!!photo&&!!evidence?.remember(photo,values);
+  }catch(e){console.warn('Transit report photo could not be attached:',e);}
+  if(!attached){
+   applyMessage('The angles are ready, but this photo could not be attached to the report. Try another photo, or choose Use readings without photo.');
+   retry.hidden=false;useWithout.hidden=false;applyStatus.scrollIntoView({block:'nearest'});return;
+  }
+ }else{
+  if(useWithout.hidden)return;
+  evidence?.forget(keys);
+ }
+ for(const [key,{d,m,s}] of Object.entries(values)) rows[key].inputs.forEach((el,i)=>{el.value=[d,m,s][i];});
+ rows[keys[0]].inputs[0].dispatchEvent(new Event('input',{bubbles:true})); // invalidate stale results, never run Calculate
+ review.close();row.btn.focus({preventScroll:true});
+ row.applied.hidden=false;
+ row.applied.textContent=(keys.length===2?'V and H entered.':(keys[0].startsWith('h')?'H':'V')+' entered.')+
+  (withPhoto?' Photo will appear in the report.':' No photo attached.')+' Tap Calculate when ready.';
+ row.group.scrollIntoView({block:'nearest'});
+}
+use.addEventListener('click',()=>applyReadings(true));
+useWithout.addEventListener('click',()=>applyReadings(false));
 })();
 </script></body></html>
-
